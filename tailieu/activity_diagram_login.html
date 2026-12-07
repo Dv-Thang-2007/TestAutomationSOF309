@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Diagram - Chức Năng Đăng Nhập (Có Fork & Check Role)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f8;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 30px 20px;
+            max-width: 980px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        svg { display: block; margin: 0 auto; background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; }
+
+        /* ---- Text styles ---- */
+        .txt        { font-family: 'Inter','Segoe UI',sans-serif; fill: #1e293b; }
+        .txt-act    { font-size: 11.5px; text-anchor: middle; dominant-baseline: middle; font-weight: 500; }
+        .txt-dec    { font-size: 11px; text-anchor: middle; dominant-baseline: middle; font-weight: 600; fill: #92400e; }
+        .txt-lbl    { font-size: 11px; fill: #1d4ed8; font-weight: 600; }
+        .txt-err    { font-size: 10.5px; fill: #dc2626; font-weight: 600; }
+        .txt-lane   { font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: #1e3a8a; }
+        .txt-pool   { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: #334155; }
+        .txt-fj     { font-size: 10px; fill: #0f172a; font-weight: 700; text-anchor: middle; }
+
+        /* ---- Shape styles ---- */
+        .act  { fill: #ffffff; stroke: #334155; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+        .act-err { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.5; }
+        .act-success { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.5; }
+        .dec  { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.6; }
+        .mrg  { fill: #ffffff; stroke: #475569; stroke-width: 1.5; }
+        .fj-bar { fill: #1e293b; stroke: #0f172a; stroke-width: 1; rx: 3; ry: 3; }
+
+        .lane { fill: none; stroke: #cbd5e1; stroke-width: 1.2; }
+        .hdr  { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+        .arr  { stroke: #334155; stroke-width: 1.5; fill: none; }
+        .arr-err { stroke: #dc2626; stroke-width: 1.5; fill: none; stroke-dasharray: 4,3; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sơ đồ Activity Diagram Đăng Nhập (Có Fork Node & Kiểm Tra Role)</h1>
+
+    <svg width="900" height="1120" viewBox="0 0 900 1120">
+        <defs>
+            <marker id="ah" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto" fill="#334155">
+                <polygon points="0 0, 9 3, 0 6"/>
+            </marker>
+            <marker id="ah-err" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto" fill="#dc2626">
+                <polygon points="0 0, 9 3, 0 6"/>
+            </marker>
+        </defs>
+
+        <!-- Pool Border -->
+        <rect x="20" y="20" width="860" height="1080" class="lane"/>
+        <rect x="20" y="20" width="30" height="1080" class="hdr"/>
+        <text x="35" y="560" class="txt txt-pool" transform="rotate(-90,35,560)">Chức năng Đăng Nhập (Login)</text>
+
+        <!-- Lane 1: Người dùng -->
+        <rect x="50" y="20" width="400" height="1080" class="lane"/>
+        <rect x="50" y="20" width="400" height="36" class="hdr"/>
+        <text x="250" y="38" class="txt txt-lane">Người dùng (User UI)</text>
+
+        <!-- Lane 2: Hệ thống -->
+        <rect x="450" y="20" width="430" height="1080" class="lane"/>
+        <rect x="450" y="20" width="430" height="36" class="hdr"/>
+        <text x="665" y="38" class="txt txt-lane">Hệ thống (System / Spring Security)</text>
+
+        <!-- START NODE -->
+        <circle cx="250" cy="75" r="12" fill="#1e3a8a"/>
+        <text x="275" y="79" class="txt" style="font-size:11px; font-weight:bold; fill:#1e3a8a">Start</text>
+        <line x1="250" y1="87" x2="250" y2="120" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 1. Truy cập trang đăng nhập -->
+        <rect x="140" y="120" width="220" height="48" class="act" rx="12" ry="12"/>
+        <text x="250" y="144" class="txt txt-act">Truy cập trang /auth/login</text>
+        <line x1="250" y1="168" x2="250" y2="198" class="arr"/>
+        <line x1="250" y1="198" x2="665" y2="198" class="arr"/>
+        <line x1="665" y1="198" x2="665" y2="218" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 2. Hiển thị form đăng nhập -->
+        <rect x="555" y="220" width="220" height="48" class="act" rx="12" ry="12"/>
+        <text x="665" y="236" class="txt txt-act">Hiển thị Form Đăng nhập</text>
+        <text x="665" y="252" class="txt txt-act">(Kiểm tra Cookie Remember-Me)</text>
+        <line x1="555" y1="244" x2="250" y2="244" class="arr"/>
+        <line x1="250" y1="244" x2="250" y2="310" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 3. Nhập thông tin tài khoản -->
+        <rect x="140" y="312" width="220" height="56" class="act" rx="12" ry="12"/>
+        <text x="250" y="330" class="txt txt-act">Nhập Username, Password</text>
+        <text x="250" y="346" class="txt txt-act">&amp; Tùy chọn Remember-Me</text>
+        <line x1="250" y1="368" x2="250" y2="395" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 4. Nút Đăng nhập -->
+        <rect x="140" y="396" width="220" height="44" class="act" rx="12" ry="12"/>
+        <text x="250" y="418" class="txt txt-act">Nhấn nút "Đăng nhập"</text>
+        <line x1="360" y1="418" x2="665" y2="418" class="arr"/>
+        <line x1="665" y1="418" x2="665" y2="445" class="arr" marker-end="url(#ah)"/>
+
+        <!-- D1: Đã nhập đủ thông tin? -->
+        <polygon points="665,445 745,485 665,525 585,485" class="dec"/>
+        <text x="665" y="478" class="txt txt-dec">Nhập đầy đủ</text>
+        <text x="665" y="492" class="txt txt-dec">thông tin?</text>
+
+        <!-- D1: Không -->
+        <line x1="585" y1="485" x2="535" y2="485" class="arr-err"/>
+        <line x1="535" y1="485" x2="535" y2="530" class="arr-err" marker-end="url(#ah-err)"/>
+        <text x="545" y="475" class="txt txt-err">Không</text>
+
+        <!-- D2: Kiểm tra mật khẩu (Authentication) -->
+        <line x1="665" y1="525" x2="665" y2="555" class="arr" marker-end="url(#ah)"/>
+        <text x="675" y="540" class="txt txt-lbl">Đủ</text>
+
+        <polygon points="665,555 745,595 665,635 585,595" class="dec"/>
+        <text x="665" y="588" class="txt txt-dec">Tài khoản & Mật khẩu</text>
+        <text x="665" y="602" class="txt txt-dec">chính xác (BCrypt)?</text>
+
+        <!-- D2: Sai -->
+        <line x1="585" y1="595" x2="535" y2="595" class="arr-err"/>
+        <line x1="535" y1="595" x2="535" y2="554" class="arr-err" marker-end="url(#ah-err)"/>
+        <text x="545" y="585" class="txt txt-err">Sai MK</text>
+
+        <!-- Error Node -->
+        <rect x="495" y="530" width="80" height="48" class="act act-err" rx="8" ry="8"/>
+        <text x="535" y="548" class="txt txt-err" text-anchor="middle">Hiển thị</text>
+        <text x="535" y="562" class="txt txt-err" text-anchor="middle">báo lỗi</text>
+        <!-- Luồng lỗi quay lại thẳng bước Nhập Username/Password -->
+        <line x1="495" y1="554" x2="250" y2="554" class="arr-err"/>
+        <line x1="250" y1="554" x2="250" y2="312" class="arr-err" marker-end="url(#ah-err)"/>
+
+        <!-- D2: Đúng -> FORK BAR (XỬ LÝ SONG SONG SESSION & COOKIE) -->
+        <line x1="665" y1="635" x2="665" y2="665" class="arr" marker-end="url(#ah)"/>
+        <text x="675" y="650" class="txt txt-lbl">Chính xác</text>
+
+        <rect x="535" y="665" width="260" height="8" class="fj-bar"/>
+        <text x="815" y="672" class="txt txt-fj">&lt;&lt;Fork Node&gt;&gt;</text>
+
+        <!-- Branch A & B -->
+        <line x1="590" y1="673" x2="590" y2="698" class="arr" marker-end="url(#ah)"/>
+        <rect x="515" y="700" width="150" height="44" class="act" rx="10" ry="10"/>
+        <text x="590" y="715" class="txt txt-act">Khởi tạo Session</text>
+        <text x="590" y="729" class="txt txt-act">& SecurityContext</text>
+        <line x1="590" y1="744" x2="590" y2="768" class="arr" marker-end="url(#ah)"/>
+
+        <line x1="740" y1="673" x2="740" y2="698" class="arr" marker-end="url(#ah)"/>
+        <rect x="665" y="700" width="150" height="44" class="act" rx="10" ry="10"/>
+        <text x="740" y="715" class="txt txt-act">Xử lý Cookie</text>
+        <text x="740" y="729" class="txt txt-act">Remember-Me (nếu chọn)</text>
+        <line x1="740" y1="744" x2="740" y2="768" class="arr" marker-end="url(#ah)"/>
+
+        <!-- JOIN BAR -->
+        <rect x="535" y="768" width="260" height="8" class="fj-bar"/>
+        <text x="815" y="775" class="txt txt-fj">&lt;&lt;Join Node&gt;&gt;</text>
+
+        <line x1="665" y1="776" x2="665" y2="800" class="arr" marker-end="url(#ah)"/>
+
+        <!-- HÀNH ĐỘNG KIỂM TRA ROLE -->
+        <rect x="555" y="802" width="220" height="44" class="act" rx="10" ry="10"/>
+        <text x="665" y="818" class="txt txt-act">Kiểm tra Role vai trò tài khoản</text>
+        <text x="665" y="832" class="txt txt-act">(SecurityContext.getAuthorities)</text>
+        <line x1="665" y1="846" x2="665" y2="870" class="arr" marker-end="url(#ah)"/>
+
+        <!-- D3: HÌNH THOI RẼ NHÁNH 2 NGẢ THEO VAI TRÒ (ROLE DECISION) -->
+        <polygon points="665,870 745,910 665,950 585,910" class="dec"/>
+        <text x="665" y="903" class="txt txt-dec">Vai trò tài khoản</text>
+        <text x="665" y="917" class="txt txt-dec">(Role)?</text>
+
+        <!-- NGẢ 1 (BÊN TRÁI): ADMIN / MANAGER -->
+        <line x1="585" y1="910" x2="160" y2="910" class="arr"/>
+        <line x1="160" y1="910" x2="160" y2="945" class="arr" marker-end="url(#ah)"/>
+        <text x="350" y="900" class="txt txt-lbl" text-anchor="middle">ROLE_ADMIN / MANAGER</text>
+
+        <rect x="70" y="946" width="180" height="48" class="act act-success" rx="10" ry="10"/>
+        <text x="160" y="964" class="txt txt-act" style="fill:#16a34a">Chuyển hướng về trang</text>
+        <text x="160" y="978" class="txt txt-act" style="fill:#16a34a">/admin/dashboard</text>
+
+        <!-- NGẢ 2 (BÊN PHẢI): TEACHER -->
+        <line x1="745" y1="910" x2="340" y2="910" class="arr"/>
+        <line x1="340" y1="910" x2="340" y2="945" class="arr" marker-end="url(#ah)"/>
+        <text x="500" y="900" class="txt txt-lbl" text-anchor="middle">ROLE_TEACHER</text>
+
+        <rect x="250" y="946" width="180" height="48" class="act act-success" rx="10" ry="10"/>
+        <text x="340" y="964" class="txt txt-act" style="fill:#16a34a">Chuyển hướng về trang</text>
+        <text x="340" y="978" class="txt txt-act" style="fill:#16a34a">/teacher/dashboard</text>
+
+        <!-- MERGE NODE: GỘP 2 NGẢ DASHBOARD -->
+        <polygon points="250,1020 260,1030 250,1040 240,1030" class="mrg"/>
+
+        <line x1="160" y1="994" x2="160" y2="1030" class="arr"/>
+        <line x1="160" y1="1030" x2="240" y2="1030" class="arr"/>
+
+        <line x1="340" y1="994" x2="340" y2="1030" class="arr"/>
+        <line x1="340" y1="1030" x2="260" y2="1030" class="arr"/>
+
+        <!-- END NODE -->
+        <line x1="250" y1="1040" x2="250" y2="1055" class="arr" marker-end="url(#ah)"/>
+        <circle cx="250" cy="1070" r="12" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="250" cy="1070" r="7" fill="#1e3a8a"/>
+        <text x="275" y="1074" class="txt" style="font-size:11px; font-weight:bold; fill:#1e3a8a">End</text>
+
+    </svg>
+</div>
+
+</body>
+</html>

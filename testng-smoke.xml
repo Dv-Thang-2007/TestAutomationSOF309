@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AKA System Selenium Smoke Suite" verbose="1">
+    <listeners>
+        <listener class-name="aka.selenium.utils.ExtentReportListener"/>
+    </listeners>
+
+    <test name="Smoke Tests - Authentication and Teacher CRUD">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="aka.selenium.tests.LoginSeleniumTest"/>
+            <class name="aka.selenium.tests.TeacherAccountCrudSeleniumTest"/>
+        </classes>
+    </test>
+</suite>

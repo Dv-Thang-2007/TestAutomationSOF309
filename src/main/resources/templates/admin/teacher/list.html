@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản & Phân quyền - Admin AKA</title>
+    <link rel="icon" type="image/png" th:href="@{/images/logo.png}">
+    <link rel="stylesheet" th:href="@{/css/teacher-dashboard.css}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR MENU ADMIN -->
+        <div th:replace="~{admin/fragments/sidebar :: sidebar('teachers')}"></div>
+
+        <main class="main-content">
+            <!-- TOP BAR HEADER -->
+            <div class="top-bar">
+                <div>
+                    <h1 class="page-title">Quản Lý Tài Khoản & Phân Quyền</h1>
+                    <p class="page-subtitle">Danh mục danh sách tài khoản đăng nhập và hồ sơ giáo viên trong hệ thống</p>
+                </div>
+                <a th:href="@{/admin/teachers/new}" class="btn-primary-action blue">
+                    <span>+ Thêm Tài Khoản / Giáo Viên Mới</span>
+                </a>
+            </div>
+
+            <!-- THÔNG BÁO ALERT (1 DÒNG DUY NHẤT) -->
+            <div th:if="${error}" class="alert-box alert-error" th:text="${error}"></div>
+            <div th:if="${success}" class="alert-box alert-success" th:text="${success}"></div>
+
+            <!-- BẢNG DUY NHẤT TRÊN TRANG: TÀI KHOẢN & PHÂN QUYỀN HỆ THỐNG -->
+            <div class="card-box">
+                <div class="box-header">
+                    <h2 class="box-title">Danh Sách Tài Khoản & Phân Quyền Hệ Thống</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>MÃ</th>
+                            <th>HỌ VÀ TÊN GIÁO VIÊN</th>
+                            <th>EMAIL LIÊN HỆ</th>
+                            <th>SỐ ĐIỆN THOẠI</th>
+                            <th>TÊN ĐĂNG NHẬP</th>
+                            <th>VAI TRÒ / QUYỀN</th>
+                            <th>TRẠNG THÁI</th>
+                            <th class="text-center">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="u : ${users}">
+                            <td th:text="${u.teacher != null ? '#' + u.teacher.id : '#' + u.id}">#1</td>
+                            <td>
+                                <strong th:text="${u.teacher != null ? u.teacher.name : u.username}">Nguyễn Văn A</strong>
+                            </td>
+                            <td th:text="${u.teacher != null and u.teacher.email != null ? u.teacher.email : 'N/A'}">email@gmail.com</td>
+                            <td th:text="${u.teacher != null and u.teacher.phone != null ? u.teacher.phone : 'N/A'}">0901234567</td>
+                            <td th:text="${u.username}">username</td>
+                            <td>
+                                <span class="status-badge" 
+                                      th:classappend="${u.role != null and u.role.name() == 'ROLE_ADMIN' ? 'approved' : (u.role != null and u.role.name() == 'ROLE_MANAGER' ? 'pending' : 'approved')}" 
+                                      th:text="${u.role != null ? (u.role.name() == 'ROLE_ADMIN' ? 'Quản trị viên' : (u.role.name() == 'ROLE_MANAGER' ? 'Quản lý' : 'Giáo viên')) : 'Giáo viên'}">Giáo viên</span>
+                            </td>
+                            <td>
+                                <span class="status-badge approved">Hoạt động</span>
+                            </td>
+                            <td class="text-center">
+                                <div class="form-actions form-actions-reset">
+                                    <!-- Nút Sửa: Mở Trang Form Sửa -->
+                                    <a th:href="@{/admin/teachers/edit/{id}(id=${u.id})}" class="action-btn orange">
+                                        <span>Sửa</span>
+                                    </a>
+
+                                    <!-- Form Xóa -->
+                                    <form th:action="@{/admin/teachers/delete/{id}(id=${u.id})}" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn gray">
+                                            <span>Xóa</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(users)}">
+                            <td colspan="8" class="empty-table-cell">Không có tài khoản nào trong hệ thống.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

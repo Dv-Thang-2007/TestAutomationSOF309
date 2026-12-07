@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Diagram - Chức Năng Chấm Công (Có Fork & Join Node)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f8;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 30px 20px;
+            max-width: 1140px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            font-size: 19px;
+            color: #0f172a;
+            margin-bottom: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        svg { display: block; margin: 0 auto; background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; }
+
+        /* ---- Text styles ---- */
+        .txt        { font-family: 'Inter','Segoe UI',sans-serif; fill: #1e293b; }
+        .txt-act    { font-size: 11.5px; text-anchor: middle; dominant-baseline: middle; font-weight: 500; }
+        .txt-dec    { font-size: 11px; text-anchor: middle; dominant-baseline: middle; font-weight: 600; fill: #92400e; }
+        .txt-lbl    { font-size: 11px; fill: #1d4ed8; font-weight: 600; }
+        .txt-err    { font-size: 10.5px; fill: #dc2626; font-weight: 600; }
+        .txt-lane   { font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: #1e3a8a; }
+        .txt-pool   { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: #334155; }
+        .txt-fj     { font-size: 10px; fill: #0f172a; font-weight: 700; text-anchor: middle; }
+
+        /* ---- Shape styles ---- */
+        .act  { fill: #ffffff; stroke: #334155; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+        .act-err { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.5; }
+        .act-success { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.5; }
+        .dec  { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.6; }
+        .mrg  { fill: #ffffff; stroke: #475569; stroke-width: 1.5; }
+        
+        /* FORK / JOIN BAR (Thanh phân nhánh / đồng bộ song song) */
+        .fj-bar { fill: #1e293b; stroke: #0f172a; stroke-width: 1; rx: 3; ry: 3; }
+
+        .lane { fill: none; stroke: #cbd5e1; stroke-width: 1.2; }
+        .hdr  { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+        .arr  { stroke: #334155; stroke-width: 1.5; fill: none; }
+        .arr-err { stroke: #dc2626; stroke-width: 1.5; fill: none; stroke-dasharray: 4,3; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Sơ đồ Activity Diagram chức năng chấm công (Có Fork & Join Node)</h1>
+
+    <svg width="1080" height="1420" viewBox="0 0 1080 1420">
+        <defs>
+            <marker id="ah" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto" fill="#334155">
+                <polygon points="0 0, 9 3, 0 6"/>
+            </marker>
+            <marker id="ah-err" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto" fill="#dc2626">
+                <polygon points="0 0, 9 3, 0 6"/>
+            </marker>
+        </defs>
+
+        <!-- Pool Border -->
+        <rect x="20" y="20" width="1040" height="1370" class="lane"/>
+
+        <!-- Pool Vertical Label -->
+        <rect x="20" y="20" width="30" height="1370" class="hdr"/>
+        <text x="35" y="705" class="txt txt-pool" transform="rotate(-90,35,705)">Chức năng Chấm Công (Attendance)</text>
+
+        <!-- Lane 1: Giáo viên -->
+        <rect x="50" y="20" width="320" height="1370" class="lane"/>
+        <rect x="50" y="20" width="320" height="36" class="hdr"/>
+        <text x="210" y="38" class="txt txt-lane">Giáo viên (Teacher)</text>
+
+        <!-- Lane 2: Hệ thống -->
+        <rect x="370" y="20" width="370" height="1370" class="lane"/>
+        <rect x="370" y="20" width="370" height="36" class="hdr"/>
+        <text x="555" y="38" class="txt txt-lane">Hệ thống (System)</text>
+
+        <!-- Lane 3: Quản trị viên Admin -->
+        <rect x="740" y="20" width="320" height="1370" class="lane"/>
+        <rect x="740" y="20" width="320" height="36" class="hdr"/>
+        <text x="900" y="38" class="txt txt-lane">Quản trị viên (Admin)</text>
+
+        <!-- SINGLE START NODE -->
+        <circle cx="210" cy="75" r="12" fill="#1e3a8a"/>
+        <text x="235" y="79" class="txt" style="font-size:11px; font-weight:bold; fill:#1e3a8a">Start</text>
+        <line x1="210" y1="87" x2="210" y2="120" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 1. Truy cập trang điểm danh -->
+        <rect x="100" y="120" width="220" height="48" class="act" rx="12" ry="12"/>
+        <text x="210" y="144" class="txt txt-act">Truy cập /teacher/attendance</text>
+        <line x1="210" y1="168" x2="210" y2="198" class="arr"/>
+        <line x1="210" y1="198" x2="555" y2="198" class="arr"/>
+        <line x1="555" y1="198" x2="555" y2="218" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 2. Hệ thống tải dữ liệu phân công -->
+        <rect x="445" y="220" width="220" height="48" class="act" rx="12" ry="12"/>
+        <text x="555" y="236" class="txt txt-act">Tải danh sách Trường/Lớp</text>
+        <text x="555" y="252" class="txt txt-act">theo Lịch dạy (Schedule)</text>
+        <line x1="445" y1="244" x2="210" y2="244" class="arr"/>
+        <line x1="210" y1="244" x2="210" y2="275" class="arr" marker-end="url(#ah)"/>
+
+        <!-- Merge node before Form input -->
+        <polygon points="210,275 220,285 210,295 200,285" class="mrg"/>
+        <line x1="210" y1="295" x2="210" y2="310" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 3. Nhập thông tin & đính kèm selfie -->
+        <rect x="100" y="312" width="220" height="56" class="act" rx="12" ry="12"/>
+        <text x="210" y="330" class="txt txt-act">Chọn Trường, Lớp, Ca dạy,</text>
+        <text x="210" y="346" class="txt txt-act">Số tiết & Ảnh selfie xác minh</text>
+        <line x1="210" y1="368" x2="210" y2="395" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 4. Gửi form -->
+        <rect x="100" y="396" width="220" height="44" class="act" rx="12" ry="12"/>
+        <text x="210" y="418" class="txt txt-act">Nhấn "Gửi điểm danh"</text>
+        <line x1="320" y1="418" x2="555" y2="418" class="arr"/>
+        <line x1="555" y1="418" x2="555" y2="445" class="arr" marker-end="url(#ah)"/>
+
+        <!-- DECISION 1 -->
+        <polygon points="555,445 635,485 555,525 475,485" class="dec"/>
+        <text x="555" y="478" class="txt txt-dec">Có đính kèm</text>
+        <text x="555" y="492" class="txt txt-dec">ảnh Selfie?</text>
+
+        <!-- D1: Không -->
+        <line x1="475" y1="485" x2="425" y2="485" class="arr-err"/>
+        <line x1="425" y1="485" x2="425" y2="530" class="arr-err" marker-end="url(#ah-err)"/>
+        <text x="435" y="475" class="txt txt-err">Không</text>
+
+        <!-- DECISION 2 -->
+        <line x1="555" y1="525" x2="555" y2="555" class="arr" marker-end="url(#ah)"/>
+        <text x="565" y="540" class="txt txt-lbl">Có</text>
+
+        <polygon points="555,555 635,595 555,635 475,595" class="dec"/>
+        <text x="555" y="588" class="txt txt-dec">Khớp lịch</text>
+        <text x="555" y="602" class="txt txt-dec">phân công?</text>
+
+        <!-- D2: Không -->
+        <line x1="475" y1="595" x2="425" y2="595" class="arr-err"/>
+        <line x1="425" y1="595" x2="425" y2="554" class="arr-err" marker-end="url(#ah-err)"/>
+        <text x="435" y="585" class="txt txt-err">Không</text>
+
+        <!-- DECISION 3 -->
+        <line x1="555" y1="635" x2="555" y2="665" class="arr" marker-end="url(#ah)"/>
+        <text x="565" y="650" class="txt txt-lbl">Có</text>
+
+        <polygon points="555,665 635,705 555,745 475,705" class="dec"/>
+        <text x="555" y="698" class="txt txt-dec">Chưa điểm danh</text>
+        <text x="555" y="712" class="txt txt-dec">ca này hôm nay?</text>
+
+        <!-- D3: Không -->
+        <line x1="475" y1="705" x2="425" y2="705" class="arr-err"/>
+        <line x1="425" y1="705" x2="425" y2="578" class="arr-err"/>
+        <text x="435" y="695" class="txt txt-err">Đã điểm danh</text>
+
+        <!-- Error Node -->
+        <rect x="385" y="530" width="80" height="48" class="act act-err" rx="8" ry="8"/>
+        <text x="425" y="548" class="txt txt-err" text-anchor="middle">Hiển thị</text>
+        <text x="425" y="562" class="txt txt-err" text-anchor="middle">báo lỗi</text>
+        <line x1="385" y1="554" x2="210" y2="554" class="arr-err"/>
+        <line x1="210" y1="554" x2="210" y2="295" class="arr-err" marker-end="url(#ah-err)"/>
+
+        <!-- D3: Yes -> FORK NODE 1 (Phân nhánh song song) -->
+        <line x1="555" y1="745" x2="555" y2="775" class="arr" marker-end="url(#ah)"/>
+        <text x="565" y="760" class="txt txt-lbl">Đúng</text>
+
+        <!-- FORK BAR 1 -->
+        <rect x="425" y="775" width="260" height="8" class="fj-bar"/>
+        <text x="705" y="782" class="txt txt-fj">&lt;&lt;Fork Node 1&gt;&gt;</text>
+
+        <!-- Parallel Branch 1A: Lưu file Selfie -->
+        <line x1="480" y1="783" x2="480" y2="810" class="arr" marker-end="url(#ah)"/>
+        <rect x="405" y="812" width="150" height="46" class="act" rx="10" ry="10"/>
+        <text x="480" y="828" class="txt txt-act">Lưu file ảnh Selfie</text>
+        <text x="480" y="842" class="txt txt-act">vào thư mục server</text>
+        <line x1="480" y1="858" x2="480" y2="885" class="arr" marker-end="url(#ah)"/>
+
+        <!-- Parallel Branch 1B: Tạo bản ghi PENDING vào CSDL -->
+        <line x1="630" y1="783" x2="630" y2="810" class="arr" marker-end="url(#ah)"/>
+        <rect x="555" y="812" width="150" height="46" class="act" rx="10" ry="10"/>
+        <text x="630" y="828" class="txt txt-act">Tạo bản ghi Attendance</text>
+        <text x="630" y="842" class="txt txt-act">(Status PENDING) vào CSDL</text>
+        <line x1="630" y1="858" x2="630" y2="885" class="arr" marker-end="url(#ah)"/>
+
+        <!-- JOIN BAR 1 (Đồng bộ song song) -->
+        <rect x="425" y="885" width="260" height="8" class="fj-bar"/>
+        <text x="705" y="892" class="txt txt-fj">&lt;&lt;Join Node 1&gt;&gt;</text>
+
+        <!-- Redirect to list -->
+        <line x1="555" y1="893" x2="555" y2="925" class="arr"/>
+        <line x1="555" y1="925" x2="900" y2="925" class="arr"/>
+        <line x1="900" y1="925" x2="900" y2="950" class="arr" marker-end="url(#ah)"/>
+
+        <!-- ADMIN PROCESS -->
+        <rect x="790" y="952" width="220" height="48" class="act" rx="12" ry="12"/>
+        <text x="900" y="968" class="txt txt-act">Truy cập /admin/attendances</text>
+        <text x="900" y="984" class="txt txt-act">xem danh sách chờ duyệt</text>
+
+        <line x1="900" y1="1000" x2="900" y2="1025" class="arr" marker-end="url(#ah)"/>
+
+        <!-- ADMIN DECISION -->
+        <polygon points="900,1025 975,1065 900,1105 825,1065" class="dec"/>
+        <text x="900" y="1058" class="txt txt-dec">Quyết định</text>
+        <text x="900" y="1072" class="txt txt-dec">phê duyệt?</text>
+
+        <!-- Option A: Phê duyệt -->
+        <line x1="825" y1="1065" x2="780" y2="1065" class="arr" marker-end="url(#ah)"/>
+        <text x="795" y="1055" class="txt txt-lbl">Phê duyệt</text>
+
+        <rect x="750" y="1110" width="130" height="44" class="act act-success" rx="10" ry="10"/>
+        <text x="815" y="1127" class="txt txt-act" style="fill:#16a34a">Duyệt (APPROVE)</text>
+
+        <line x1="780" y1="1085" x2="815" y2="1085" class="arr"/>
+        <line x1="815" y1="1085" x2="815" y2="1110" class="arr" marker-end="url(#ah)"/>
+
+        <!-- Option B: Từ chối -->
+        <line x1="975" y1="1065" x2="1020" y2="1065" class="arr" marker-end="url(#ah)"/>
+        <text x="980" y="1055" class="txt txt-err">Từ chối</text>
+
+        <rect x="945" y="1110" width="130" height="44" class="act act-err" rx="10" ry="10"/>
+        <text x="1010" y="1127" class="txt txt-act" style="fill:#dc2626">Từ chối (REJECT)</text>
+
+        <line x1="1020" y1="1085" x2="1010" y2="1085" class="arr"/>
+        <line x1="1010" y1="1085" x2="1010" y2="1110" class="arr" marker-end="url(#ah)"/>
+
+        <!-- Merge decision branches -->
+        <polygon points="555,1180 567,1190 555,1200 543,1190" class="mrg"/>
+
+        <line x1="815" y1="1154" x2="815" y2="1190" class="arr"/>
+        <line x1="1010" y1="1154" x2="1010" y2="1190" class="arr"/>
+        <line x1="815" y1="1190" x2="567" y2="1190" class="arr"/>
+        <line x1="1010" y1="1190" x2="567" y2="1190" class="arr"/>
+        <line x1="555" y1="1200" x2="555" y2="1215" class="arr" marker-end="url(#ah)"/>
+
+        <!-- FORK NODE 2 & JOIN NODE 2 FOR NOTIFICATION + DB STATUS -->
+        <!-- FORK BAR 2 -->
+        <rect x="435" y="1215" width="240" height="8" class="fj-bar"/>
+        <text x="695" y="1222" class="txt txt-fj">&lt;&lt;Fork Node 2&gt;&gt;</text>
+
+        <!-- Branch 2A: Update DB -->
+        <line x1="485" y1="1223" x2="485" y2="1245" class="arr" marker-end="url(#ah)"/>
+        <rect x="420" y="1246" width="130" height="42" class="act" rx="8" ry="8"/>
+        <text x="485" y="1267" class="txt txt-act">Cập nhật CSDL</text>
+        <line x1="485" y1="1288" x2="485" y2="1310" class="arr" marker-end="url(#ah)"/>
+
+        <!-- Branch 2B: Send Notification -->
+        <line x1="625" y1="1223" x2="625" y2="1245" class="arr" marker-end="url(#ah)"/>
+        <rect x="560" y="1246" width="130" height="42" class="act" rx="8" ry="8"/>
+        <text x="625" y="1267" class="txt txt-act">Gửi Notification</text>
+        <line x1="625" y1="1288" x2="625" y2="1310" class="arr" marker-end="url(#ah)"/>
+
+        <!-- JOIN BAR 2 -->
+        <rect x="435" y="1310" width="240" height="8" class="fj-bar"/>
+        <text x="695" y="1317" class="txt txt-fj">&lt;&lt;Join Node 2&gt;&gt;</text>
+
+        <!-- Notification to Teacher -->
+        <line x1="555" y1="1318" x2="555" y2="1335" class="arr"/>
+        <line x1="555" y1="1335" x2="210" y2="1335" class="arr"/>
+        <line x1="210" y1="1335" x2="210" y2="1348" class="arr" marker-end="url(#ah)"/>
+
+        <rect x="100" y="1348" width="220" height="42" class="act" rx="10" ry="10"/>
+        <text x="210" y="1369" class="txt txt-act">Nhận thông báo kết quả điểm danh</text>
+
+        <line x1="210" y1="1390" x2="210" y2="1402" class="arr" marker-end="url(#ah)"/>
+
+        <!-- SINGLE END NODE -->
+        <circle cx="210" cy="1410" r="12" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="210" cy="1410" r="7" fill="#1e3a8a"/>
+
+    </svg>
+</div>
+</body>
+</html>

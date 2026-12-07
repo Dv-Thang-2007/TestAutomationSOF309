@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Diagrams - Tách Tầng Hệ Thống & Cơ Sở Dữ Liệu (Database)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f8;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 30px 20px;
+            max-width: 1080px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .badge-teacher { background: #e0e7ff; color: #3730a3; }
+        .badge-admin { background: #fef3c7; color: #92400e; }
+
+        svg { display: block; margin: 0 auto; background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; }
+
+        /* ---- Text styles ---- */
+        .txt        { font-family: 'Inter','Segoe UI',sans-serif; fill: #1e293b; }
+        .txt-act    { font-size: 11.5px; text-anchor: middle; dominant-baseline: middle; font-weight: 500; }
+        .txt-dec    { font-size: 11px; text-anchor: middle; dominant-baseline: middle; font-weight: 600; fill: #92400e; }
+        .txt-lbl    { font-size: 11px; fill: #1d4ed8; font-weight: 600; }
+        .txt-err    { font-size: 10.5px; fill: #dc2626; font-weight: 600; }
+        .txt-lane   { font-size: 13.5px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: #1e3a8a; }
+        .txt-pool   { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: #334155; }
+        .txt-fj     { font-size: 10px; fill: #0f172a; font-weight: 700; text-anchor: middle; }
+
+        /* ---- Shape styles ---- */
+        .act  { fill: #ffffff; stroke: #334155; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+        .act-db { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.5; }
+        .act-err { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.5; }
+        .act-success { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.5; }
+        .dec  { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.6; }
+        .mrg  { fill: #ffffff; stroke: #475569; stroke-width: 1.5; }
+        .fj-bar { fill: #1e293b; stroke: #0f172a; stroke-width: 1; rx: 3; ry: 3; }
+
+        .lane { fill: none; stroke: #cbd5e1; stroke-width: 1.2; }
+        .hdr  { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+        .hdr-db { fill: #e0f2fe; stroke: #bae6fd; stroke-width: 1.2; }
+        .arr  { stroke: #334155; stroke-width: 1.5; fill: none; }
+        .arr-err { stroke: #dc2626; stroke-width: 1.5; fill: none; stroke-dasharray: 4,3; }
+    </style>
+</head>
+<body>
+
+<!-- ==========================================
+     SƠ ĐỒ: CHỨC NĂNG XIN NGHỈ / DẠY THAY (CÓ TẦNG DATABASE)
+     ========================================== -->
+<div class="container">
+    <div style="text-align:center"><span class="badge badge-teacher">TÁCH RÕ TẦNG DATABASE (LƯU TRỮ)</span></div>
+    <h1>Activity Diagram - Chức năng Xin Nghỉ / Dạy Thay (3 Làn: Giáo viên - Hệ thống - Database)</h1>
+
+    <svg width="980" height="920" viewBox="0 0 980 920">
+        <defs>
+            <marker id="ah" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto" fill="#334155">
+                <polygon points="0 0, 9 3, 0 6"/>
+            </marker>
+            <marker id="ah-err" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto" fill="#dc2626">
+                <polygon points="0 0, 9 3, 0 6"/>
+            </marker>
+        </defs>
+
+        <!-- Pool Border -->
+        <rect x="20" y="20" width="940" height="880" class="lane"/>
+        <rect x="20" y="20" width="30" height="880" class="hdr"/>
+        <text x="35" y="460" class="txt txt-pool" transform="rotate(-90,35,460)">Xin Nghỉ / Dạy Thay (Phân tầng Kiến trúc)</text>
+
+        <!-- Lane 1: Giáo viên -->
+        <rect x="50" y="20" width="290" height="880" class="lane"/>
+        <rect x="50" y="20" width="290" height="36" class="hdr"/>
+        <text x="195" y="38" class="txt txt-lane">Giáo viên (User UI)</text>
+
+        <!-- Lane 2: Hệ thống -->
+        <rect x="340" y="20" width="330" height="880" class="lane"/>
+        <rect x="340" y="20" width="330" height="36" class="hdr"/>
+        <text x="505" y="38" class="txt txt-lane">Hệ thống (Web App / Service)</text>
+
+        <!-- Lane 3: Cơ sở dữ liệu Database -->
+        <rect x="670" y="20" width="290" height="880" class="lane"/>
+        <rect x="670" y="20" width="290" height="36" class="hdr-db"/>
+        <text x="815" y="38" class="txt txt-lane" style="fill:#0369a1">Cơ sở dữ liệu (Database)</text>
+
+        <!-- START NODE -->
+        <circle cx="195" cy="75" r="12" fill="#1e3a8a"/>
+        <text x="220" y="79" class="txt" style="font-size:11px; font-weight:bold; fill:#1e3a8a">Start</text>
+        <line x1="195" y1="87" x2="195" y2="120" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 1. Truy cập trang đơn xin nghỉ -->
+        <rect x="85" y="120" width="220" height="48" class="act" rx="12" ry="12"/>
+        <text x="195" y="144" class="txt txt-act">Truy cập /teacher/change-requests</text>
+        <line x1="195" y1="168" x2="195" y2="198" class="arr"/>
+        <line x1="195" y1="198" x2="505" y2="198" class="arr"/>
+        <line x1="505" y1="198" x2="505" y2="218" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 2. Hệ thống tải dữ liệu từ DB -->
+        <rect x="395" y="220" width="220" height="48" class="act" rx="12" ry="12"/>
+        <text x="505" y="236" class="txt txt-act">Gửi yêu cầu lấy danh sách</text>
+        <text x="505" y="252" class="txt txt-act">Trường học & Giáo viên</text>
+        <line x1="615" y1="244" x2="815" y2="244" class="arr"/>
+        <line x1="815" y1="244" x2="815" y2="270" class="arr" marker-end="url(#ah)"/>
+
+        <!-- DB Node 1: Select Schools & Teachers -->
+        <rect x="715" y="272" width="200" height="44" class="act act-db" rx="10" ry="10"/>
+        <text x="815" y="287" class="txt txt-act" style="fill:#0369a1">SELECT schools, teachers</text>
+        <text x="815" y="301" class="txt txt-act" style="fill:#0369a1">Trả dữ liệu cho Hệ thống</text>
+        <line x1="715" y1="294" x2="505" y2="294" class="arr"/>
+        <line x1="505" y1="294" x2="505" y2="320" class="arr" marker-end="url(#ah)"/>
+
+        <!-- Hệ thống hiển thị Form -->
+        <rect x="395" y="322" width="220" height="44" class="act" rx="12" ry="12"/>
+        <text x="505" y="344" class="txt txt-act">Hiển thị Form nộp đơn xin nghỉ</text>
+        <line x1="395" y1="344" x2="195" y2="344" class="arr"/>
+        <line x1="195" y1="344" x2="195" y2="370" class="arr" marker-end="url(#ah)"/>
+
+        <!-- Merge node before Form input -->
+        <polygon points="195,370 205,380 195,390 185,380" class="mrg"/>
+        <line x1="195" y1="390" x2="195" y2="405" class="arr" marker-end="url(#ah)"/>
+
+        <!-- 3. Đánh thông tin & nộp đơn -->
+        <rect x="85" y="407" width="220" height="56" class="act" rx="12" ry="12"/>
+        <text x="195" y="425" class="txt txt-act">Chọn Loại đơn, Ngày nghỉ, Ca dạy,</text>
+        <text x="195" y="441" class="txt txt-act">GV dạy thay & Nhấn "Gửi đơn"</text>
+        <line x1="305" y1="435" x2="505" y2="435" class="arr"/>
+        <line x1="505" y1="435" x2="505" y2="470" class="arr" marker-end="url(#ah)"/>
+
+        <!-- D1: Kiểm tra Lịch dạy -->
+        <polygon points="505,470 585,510 505,550 425,510" class="dec"/>
+        <text x="505" y="503" class="txt txt-dec">Kiểm tra Lịch dạy</text>
+        <text x="505" y="517" class="txt txt-dec">(Check Schedule)?</text>
+
+        <!-- D1: Không có lịch dạy -->
+        <line x1="425" y1="510" x2="380" y2="510" class="arr-err"/>
+        <line x1="380" y1="510" x2="380" y2="550" class="arr-err" marker-end="url(#ah-err)"/>
+        <text x="390" y="500" class="txt txt-err">Không</text>
+
+        <!-- Error Node -->
+        <rect x="340" y="550" width="80" height="48" class="act act-err" rx="8" ry="8"/>
+        <text x="380" y="568" class="txt txt-err" text-anchor="middle">Hiển thị</text>
+        <text x="380" y="582" class="txt txt-err" text-anchor="middle">báo lỗi</text>
+        <line x1="340" y1="574" x2="195" y2="574" class="arr-err"/>
+        <line x1="195" y1="574" x2="195" y2="390" class="arr-err" marker-end="url(#ah-err)"/>
+
+        <!-- D1: Hợp lệ -> Gọi Database Insert -->
+        <line x1="505" y1="550" x2="505" y2="590" class="arr" marker-end="url(#ah)"/>
+        <text x="515" y="568" class="txt txt-lbl">Hợp lệ</text>
+
+        <rect x="395" y="592" width="220" height="46" class="act" rx="12" ry="12"/>
+        <text x="505" y="608" class="txt txt-act">Gửi câu lệnh lưu đơn</text>
+        <text x="505" y="622" class="txt txt-act">& Bắn Notification cho Admin</text>
+        <line x1="615" y1="615" x2="815" y2="615" class="arr"/>
+        <line x1="815" y1="615" x2="815" y2="650" class="arr" marker-end="url(#ah)"/>
+
+        <!-- DB Node 2: INSERT INTO change_request -->
+        <rect x="715" y="652" width="200" height="48" class="act act-db" rx="10" ry="10"/>
+        <text x="815" y="668" class="txt txt-act" style="fill:#0369a1">INSERT INTO change_request</text>
+        <text x="815" y="684" class="txt txt-act" style="fill:#0369a1">(status = 'pending')</text>
+        <line x1="715" y1="676" x2="505" y2="676" class="arr"/>
+        <line x1="505" y1="676" x2="505" y2="710" class="arr" marker-end="url(#ah)"/>
+
+        <!-- Hệ thống hiển thị thông báo & Redirect -->
+        <rect x="395" y="712" width="220" height="48" class="act act-success" rx="12" ry="12"/>
+        <text x="505" y="728" class="txt txt-act" style="fill:#16a34a">Trả về thông báo thành công</text>
+        <text x="505" y="744" class="txt txt-act" style="fill:#16a34a">& Chuyển về trang danh sách</text>
+        <line x1="395" y1="736" x2="195" y2="736" class="arr"/>
+        <line x1="195" y1="736" x2="195" y2="770" class="arr" marker-end="url(#ah)"/>
+
+        <!-- Giáo viên xem danh sách (Pending) -->
+        <rect x="85" y="772" width="220" height="44" class="act" rx="12" ry="12"/>
+        <text x="195" y="794" class="txt txt-act">Xem đơn vừa nộp (Trạng thái pending)</text>
+        <line x1="195" y1="816" x2="195" y2="845" class="arr" marker-end="url(#ah)"/>
+
+        <!-- END NODE -->
+        <circle cx="195" cy="858" r="12" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="195" cy="858" r="7" fill="#1e3a8a"/>
+        <text x="220" y="862" class="txt" style="font-size:11px; font-weight:bold; fill:#1e3a8a">End</text>
+
+    </svg>
+</div>
+
+</body>
+</html>

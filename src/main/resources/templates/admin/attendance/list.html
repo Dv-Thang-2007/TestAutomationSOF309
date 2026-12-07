@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyệt Chấm Công - Admin AKA</title>
+    <link rel="icon" type="image/png" th:href="@{/images/logo.png}">
+    <link rel="stylesheet" th:href="@{/css/teacher-dashboard.css}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ADMIN SIDEBAR FRAGMENT -->
+        <div th:replace="~{admin/fragments/sidebar :: sidebar('attendances')}"></div>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <div>
+                    <h1 class="page-title">Duyệt Chấm Công & Điểm Danh</h1>
+                    <p class="page-subtitle">Xác minh ảnh Selfie và duyệt số tiết thực tế của giáo viên</p>
+                </div>
+            </div>
+
+            <!-- TABLE OF ATTENDANCES -->
+            <div class="card-box">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>MÃ</th>
+                            <th>NGÀY ĐIỂM DANH</th>
+                            <th>GIÁO VIÊN</th>
+                            <th>ẢNH XÁC MINH</th>
+                            <th>TRƯỜNG</th>
+                            <th>LỚP HỌC</th>
+                            <th>CA DẠY</th>
+                            <th>SỐ TIẾT</th>
+                            <th>TRẠNG THÁI</th>
+                            <th class="text-center">HÀNH ĐỘNG</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="att : ${attendances}">
+                            <td th:text="${'#' + att.id}">#1</td>
+                            <td>
+                                <strong th:text="${#temporals.format(att.date, 'dd/MM/yyyy')}">04/08/2026</strong>
+                                <br>
+                                <small style="color: #64748b;" th:text="${'Lúc ' + att.checkInTime}">Lúc 07:55</small>
+                            </td>
+                            <td>
+                                <strong th:text="${att.teacher.name}">GV Mai</strong>
+                                <br>
+                                <small style="color: #2563eb; font-weight: 600;" th:text="${'Mã GV: #' + att.teacher.id}">Mã GV: #1</small>
+                            </td>
+                            <td>
+                                <a th:if="${att.selfieImage != null}" th:href="@{${att.selfieImage}}" target="_blank" title="Xem ảnh đầy đủ">
+                                    <img th:src="@{${att.selfieImage}}" alt="Selfie" class="selfie-thumb">
+                                </a>
+                                <span th:unless="${att.selfieImage != null}" class="empty-table-cell">Không có</span>
+                            </td>
+                            <td th:text="${att.school.name}">Trường Hoa Mai</td>
+                            <td th:text="${att.schoolClass.name}">Lớp 8A</td>
+                            <td th:text="${att.session}">Ca 1</td>
+                            <td th:text="${att.periods}">2</td>
+                            <td>
+                                <span class="status-badge" 
+                                      th:classappend="${att.status == 'APPROVED' ? 'approved' : (att.status == 'REJECTED' ? 'rejected' : 'pending')}" 
+                                      th:text="${att.status == 'APPROVED' ? 'Đã duyệt' : (att.status == 'REJECTED' ? 'Từ chối' : 'Chờ duyệt')}">Chờ duyệt</span>
+                            </td>
+                            <td class="text-center">
+                                <div class="form-actions form-actions-reset">
+                                    <form th:action="@{/admin/attendances/approve/{id}(id=${att.id})}" method="post">
+                                        <button type="submit" class="action-btn green">Duyệt</button>
+                                    </form>
+                                    <form th:action="@{/admin/attendances/reject/{id}(id=${att.id})}" method="post">
+                                        <button type="submit" class="action-btn gray">Từ chối</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(attendances)}">
+                            <td colspan="10" class="empty-table-cell">Chưa có dữ liệu điểm danh nào trong CSDL.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -11,8 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import aka.model.Attendance;
 import aka.service.AttendanceService;
-import aka.service.UserService;
-import aka.util.SecurityUtils;
+import aka.service.NotificationService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -23,33 +22,40 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AdminAttendanceController {
 
-    UserService userService;
     AttendanceService attendanceService;
+    NotificationService notificationService;
 
     @GetMapping("/attendances")
     public String list(Model model) {
-        SecurityUtils.populate(model, userService);
         List<Attendance> attendances = attendanceService.findAllByOrderByIdDesc();
         model.addAttribute("attendances", attendances);
-        return "admin/attendances";
+        return "admin/attendance/list";
     }
 
-    @PostMapping("/attendances/{id}/approve")
+    @PostMapping("/attendances/approve/{id}")
     public String approve(@PathVariable("id") Long id) {
         Attendance attendance = attendanceService.findById(id).orElse(null);
         if (attendance != null) {
             attendance.setStatus("APPROVED");
             attendanceService.save(attendance);
+            if (attendance.getTeacher() != null) {
+                String msg = "Lượt điểm danh ngày " + attendance.getDate() + " (" + attendance.getSession() + ") đã được Admin PHÊ DUYỆT.";
+                notificationService.notifyTeacher(attendance.getTeacher(), msg, "/teacher/dashboard");
+            }
         }
         return "redirect:/admin/attendances";
     }
 
-    @PostMapping("/attendances/{id}/reject")
+    @PostMapping("/attendances/reject/{id}")
     public String reject(@PathVariable("id") Long id) {
         Attendance attendance = attendanceService.findById(id).orElse(null);
         if (attendance != null) {
             attendance.setStatus("REJECTED");
             attendanceService.save(attendance);
+            if (attendance.getTeacher() != null) {
+                String msg = "Lượt điểm danh ngày " + attendance.getDate() + " (" + attendance.getSession() + ") đã bị Admin TỪ CHỐI.";
+                notificationService.notifyTeacher(attendance.getTeacher(), msg, "/teacher/dashboard");
+            }
         }
         return "redirect:/admin/attendances";
     }

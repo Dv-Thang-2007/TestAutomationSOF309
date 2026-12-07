@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFD-0 Tổng Quan Đầy Đủ 12 Use Cases (Phân Đánh Số UC-01 Đến UC-12)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f8;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 30px 20px;
+            max-width: 1080px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        svg { display: block; margin: 0 auto; background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; }
+
+        .txt        { font-family: 'Inter','Segoe UI',sans-serif; fill: #1e293b; }
+        .txt-title  { font-size: 13.5px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: #1e3a8a; }
+        .txt-lbl    { font-size: 10px; fill: #334155; font-weight: 600; text-anchor: middle; }
+
+        .entity     { fill: #f8fafc; stroke: #1e293b; stroke-width: 2.2; rx: 6; ry: 6; }
+        .process    { fill: #eff6ff; stroke: #2563eb; stroke-width: 2.5; }
+        .arr        { stroke: #334155; stroke-width: 1.6; fill: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sơ Đồ DFD-0 Tổng Quan Đầy Đủ 12 Use Cases (Phân Định Rõ Giáo Viên & Admin)</h1>
+
+    <svg width="1020" height="700" viewBox="0 0 1020 700">
+        <defs>
+            <marker id="ah" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto" fill="#334155">
+                <polygon points="0 0, 9 3, 0 6"/>
+            </marker>
+        </defs>
+
+        <!-- TÁC NHÂN 1: GIÁO VIÊN (THỰC HIỆN UC-01, UC-02, UC-05, UC-06, UC-08, UC-10) -->
+        <rect x="40" y="240" width="200" height="220" class="entity"/>
+        <text x="140" y="340" class="txt txt-title" style="font-size:14px">GIÁO VIÊN</text>
+        <text x="140" y="360" class="txt txt-lbl" style="fill:#64748b">(Thực hiện 6 Use Cases)</text>
+
+        <!-- TIẾN TRÌNH CỐT LÕI 0: HỆ THỐNG AKA SYSTEM -->
+        <circle cx="510" cy="350" r="135" class="process"/>
+        <text x="510" y="325" class="txt txt-title" style="font-size:15px; fill:#1e3a8a">WEBSITE AKA SYSTEM</text>
+        <text x="510" y="350" class="txt txt-title" style="font-size:15px; fill:#1e3a8a">QUẢN LÝ GIẢNG DẠY & CHẤM CÔNG</text>
+        <text x="510" y="375" class="txt txt-title" style="font-size:13px; fill:#2563eb">(0.0 AKA SYSTEM - 12 USE CASES)</text>
+
+        <!-- TÁC NHÂN 2: QUẢN TRỊ VIÊN ADMIN (THỰC HIỆN UC-03, UC-04, UC-05, UC-07, UC-09, UC-11, UC-12) -->
+        <rect x="780" y="240" width="200" height="220" class="entity"/>
+        <text x="880" y="340" class="txt txt-title" style="font-size:14px">QUẢN TRỊ VIÊN (ADMIN)</text>
+        <text x="880" y="360" class="txt txt-lbl" style="fill:#64748b">(Thực hiện 6 Use Cases)</text>
+
+        <!-- ==========================================
+             LUỒNG DỮ LIỆU PHÍA GIÁO VIÊN (UC-01, 02, 05, 06, 08, 10)
+             ========================================== -->
+        <!-- UC-01 & UC-02: Auth & Password -->
+        <path d="M 240 260 L 378 260" class="arr" marker-end="url(#ah)"/>
+        <text x="309" y="248" class="txt txt-lbl" style="fill:#1d4ed8">UC-01: Đăng nhập & UC-02: Đổi/Reset mật khẩu</text>
+
+        <!-- UC-06: Điểm danh Selfie -->
+        <path d="M 240 295 L 375 295" class="arr" marker-end="url(#ah)"/>
+        <text x="309" y="283" class="txt txt-lbl" style="fill:#1d4ed8">UC-06: Gửi lượt điểm danh & Ảnh Selfie xác minh</text>
+
+        <!-- UC-08: Xin nghỉ / Dạy thay -->
+        <path d="M 240 330 L 375 330" class="arr" marker-end="url(#ah)"/>
+        <text x="309" y="318" class="txt txt-lbl" style="fill:#1d4ed8">UC-08: Gửi đơn Xin nghỉ / Dạy thay / Đổi ca</text>
+
+        <!-- UC-10: Khiếu nại điểm danh -->
+        <path d="M 240 365 L 375 365" class="arr" marker-end="url(#ah)"/>
+        <text x="309" y="353" class="txt txt-lbl" style="fill:#1d4ed8">UC-10: Gửi Đơn khiếu nại điểm danh</text>
+
+        <!-- UC-05 & UC-11 (Hệ thống trả về cho Giáo viên) -->
+        <path d="M 375 400 L 240 400" class="arr" marker-end="url(#ah)"/>
+        <text x="309" y="390" class="txt txt-lbl" style="fill:#16a34a">UC-05: Xem Lịch dạy & UC-11: Tải Giáo án/Tài liệu</text>
+
+        <path d="M 385 435 L 240 435" class="arr" marker-end="url(#ah)"/>
+        <text x="309" y="423" class="txt txt-lbl" style="fill:#16a34a">UC-12: Notification kết quả duyệt điểm danh & đơn nghỉ</text>
+
+        <!-- ==========================================
+             LUỒNG DỮ LIỆU PHÍA QUẢN TRỊ VIÊN (UC-03, 04, 05, 07, 09, 11, 12)
+             ========================================== -->
+        <!-- UC-03: CRUD User & Teacher -->
+        <path d="M 780 260 L 642 260" class="arr" marker-end="url(#ah)"/>
+        <text x="711" y="248" class="txt txt-lbl" style="fill:#1d4ed8">UC-03: Quản lý Tài khoản & Hồ sơ Giáo viên (CRUD User)</text>
+
+        <!-- UC-04: CRUD School & UC-05: Phân công Lịch dạy -->
+        <path d="M 780 295 L 645 295" class="arr" marker-end="url(#ah)"/>
+        <text x="711" y="283" class="txt txt-lbl" style="fill:#1d4ed8">UC-04: Quản lý Trường & UC-05: Phân công Lịch dạy</text>
+
+        <!-- UC-07: Duyệt điểm danh Selfie -->
+        <path d="M 780 330 L 645 330" class="arr" marker-end="url(#ah)"/>
+        <text x="711" y="318" class="txt txt-lbl" style="fill:#1d4ed8">UC-07: Xem ảnh Selfie & Phê duyệt điểm danh</text>
+
+        <!-- UC-09: Duyệt đơn xin nghỉ & UC-11: Đăng giáo án -->
+        <path d="M 780 365 L 645 365" class="arr" marker-end="url(#ah)"/>
+        <text x="711" y="353" class="txt txt-lbl" style="fill:#1d4ed8">UC-09: Duyệt đơn xin nghỉ & UC-11: Đăng tải Giáo án</text>
+
+        <!-- UC-12: System Logs & Thống kê trả về cho Admin -->
+        <path d="M 645 400 L 780 400" class="arr" marker-end="url(#ah)"/>
+        <text x="711" y="390" class="txt txt-lbl" style="fill:#16a34a">UC-12: Xem Báo cáo thống kê & Nhật ký System Logs</text>
+
+        <path d="M 638 435 L 780 435" class="arr" marker-end="url(#ah)"/>
+        <text x="711" y="423" class="txt txt-lbl" style="fill:#16a34a">Danh sách điểm danh & Đơn xin nghỉ chờ xử lý</text>
+
+    </svg>
+</div>
+
+</body>
+</html>

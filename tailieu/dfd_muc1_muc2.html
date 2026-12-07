@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFD Mức 1 & Mức 2 – AKA SYSTEM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #ffffff;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+        }
+        .paper {
+            background: #ffffff;
+            max-width: 1180px;
+            width: 100%;
+        }
+        h2.sec-title { font-size: 18px; font-weight: 700; color: #000; margin-bottom: 8px; }
+        .diagram-border {
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            padding: 16px;
+            background: #ffffff;
+            position: relative;
+        }
+        .muc-title {
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #dc2626;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        svg { display: block; margin: 0 auto; }
+
+        /* Typography & Badges */
+        .lbl-bg { fill: #ffffff; opacity: 0.96; rx: 4; ry: 4; }
+        .lbl   { font-family:'Inter',sans-serif; font-size:9px; font-weight:600; fill:#0f172a; text-anchor:middle; dominant-baseline:middle; }
+        .lbl-blue { fill:#1d4ed8; }
+        .lbl-amber{ fill:#b45309; }
+        .lbl-indigo{ fill:#4338ca; }
+        .lbl-pink { fill:#be185d; }
+        
+        .ent-t { font-family:'Inter',sans-serif; font-size:10.5px; font-weight:700; fill:#0f172a; text-anchor:middle; dominant-baseline:middle; }
+        .proc-n{ font-family:'Inter',sans-serif; font-size:12px; font-weight:700; fill:#1d4ed8; text-anchor:middle; dominant-baseline:middle; }
+        .proc-t{ font-family:'Inter',sans-serif; font-size:10px; font-weight:700; fill:#0f172a; text-anchor:middle; dominant-baseline:middle; }
+        .ds-t  { font-family:'Inter',sans-serif; font-size:8px; font-weight:600; fill:#0f172a; text-anchor:middle; dominant-baseline:middle; }
+        .ds-n  { font-family:'Inter',sans-serif; font-size:9.5px; font-weight:800; fill:#ffffff; text-anchor:middle; dominant-baseline:middle; }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+     DFD MỨC 1: PHÂN RÃ CHỨC NĂNG CHÍNH (PERFECT ZERO-OVERLAP ROUTING)
+     ============================================================ -->
+<div class="paper">
+    <h2 class="sec-title">4.2 Sơ đồ DFD-1. PHÂN RÃ CHỨC NĂNG CHÍNH</h2>
+    <div class="diagram-border">
+        <p class="muc-title">MỨC 1 – PHÂN RÃ CHỨC NĂNG CHÍNH</p>
+
+        <svg width="1140" height="600" viewBox="0 0 1140 600">
+            <defs>
+                <marker id="ah-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#2563eb">
+                    <polygon points="0 0, 8 3, 0 6"/>
+                </marker>
+                <marker id="ah-amber" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#d97706">
+                    <polygon points="0 0, 8 3, 0 6"/>
+                </marker>
+                <marker id="ah-indigo" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#4f46e5">
+                    <polygon points="0 0, 8 3, 0 6"/>
+                </marker>
+                <marker id="ah-pink" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#db2777">
+                    <polygon points="0 0, 8 3, 0 6"/>
+                </marker>
+                <marker id="ah-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#16a34a">
+                    <polygon points="0 0, 8 3, 0 6"/>
+                </marker>
+
+                <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.05"/>
+                </filter>
+            </defs>
+
+            <!-- EXTERNAL ENTITIES -->
+            <!-- GIÁO VIÊN MẦM NON (x=15..135, y=35..185) -->
+            <rect x="15" y="35" width="120" height="150" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" filter="url(#shadow)"/>
+            <g transform="translate(75,80)">
+                <circle cx="0" cy="-10" r="10" fill="#0284c7"/>
+                <path d="M-14,12 Q-14,2 0,2 Q14,2 14,12" fill="#0284c7"/>
+            </g>
+            <text x="75" y="115" class="ent-t">GIÁO VIÊN</text>
+            <text x="75" y="130" class="ent-t">MẦM NON</text>
+
+            <!-- BAN GIÁM HIỆU / ADMIN (x=15..135, y=340..490) -->
+            <rect x="15" y="340" width="120" height="150" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" filter="url(#shadow)"/>
+            <g transform="translate(75,385)">
+                <circle cx="0" cy="-10" r="10" fill="#d97706"/>
+                <path d="M-14,12 Q-14,2 0,2 Q14,2 14,12" fill="#d97706"/>
+            </g>
+            <text x="75" y="420" class="ent-t">BAN GIÁM HIỆU</text>
+            <text x="75" y="435" class="ent-t" style="font-size:9px;fill:#b45309">/ QUẢN TRỊ VIÊN</text>
+
+            <!-- AI FACE RECOGNITION (x=1005..1125, y=35..135) -->
+            <rect x="1005" y="35" width="120" height="100" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6" filter="url(#shadow)"/>
+            <text x="1065" y="77" class="ent-t" style="font-size:9.5px">DỊCH VỤ</text>
+            <text x="1065" y="92" class="ent-t" style="font-size:9.5px">NHẬN DIỆN AI</text>
+
+            <!-- HỆ THỐNG THÔNG BÁO (x=1005..1125, y=340..440) -->
+            <rect x="1005" y="340" width="120" height="100" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.6" filter="url(#shadow)"/>
+            <text x="1065" y="382" class="ent-t" style="font-size:9.5px">HỆ THỐNG</text>
+            <text x="1065" y="397" class="ent-t" style="font-size:9.5px">THÔNG BÁO</text>
+
+
+            <!-- ROW 1: PROCESSES & DATA STORES (y=35..190) -->
+
+            <!-- 1.1 XÁC THỰC (x=160..290) -->
+            <g transform="translate(160, 35)">
+                <rect x="0" y="0" width="130" height="60" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+                <text x="65" y="18" class="proc-n">1.1</text>
+                <line x1="0" y1="26" x2="130" y2="26" stroke="#bfdbfe" stroke-width="1.2"/>
+                <text x="65" y="38" class="proc-t">XÁC THỰC &amp;</text>
+                <text x="65" y="49" class="proc-t">ĐĂNG NHẬP</text>
+
+                <line x1="65" y1="60" x2="65" y2="120" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#ah-green)"/>
+                <g transform="translate(15, 120)">
+                    <rect x="0" y="0" width="24" height="36" fill="#16a34a" rx="3"/>
+                    <text x="12" y="18" class="ds-n">D1</text>
+                    <rect x="24" y="0" width="76" height="36" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="62" y="14" class="ds-t">DỮ LIỆU</text>
+                    <text x="62" y="26" class="ds-t" style="font-size:7px;fill:#15803d">USERS</text>
+                </g>
+            </g>
+
+            <!-- 1.2 CHẤM CÔNG (x=330..460) -->
+            <g transform="translate(330, 35)">
+                <rect x="0" y="0" width="130" height="60" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+                <text x="65" y="18" class="proc-n">1.2</text>
+                <line x1="0" y1="26" x2="130" y2="26" stroke="#bfdbfe" stroke-width="1.2"/>
+                <text x="65" y="38" class="proc-t">QUẢN LÝ</text>
+                <text x="65" y="49" class="proc-t">CHẤM CÔNG</text>
+
+                <line x1="65" y1="60" x2="65" y2="120" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#ah-green)"/>
+                <g transform="translate(12, 120)">
+                    <rect x="0" y="0" width="24" height="36" fill="#16a34a" rx="3"/>
+                    <text x="12" y="18" class="ds-n">D3</text>
+                    <rect x="24" y="0" width="82" height="36" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="65" y="14" class="ds-t">DỮ LIỆU</text>
+                    <text x="65" y="26" class="ds-t" style="font-size:6.5px;fill:#15803d">ATTENDANCES</text>
+                </g>
+            </g>
+
+            <!-- 1.3 LỊCH DẠY (x=500..630) -->
+            <g transform="translate(500, 35)">
+                <rect x="0" y="0" width="130" height="60" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+                <text x="65" y="18" class="proc-n">1.3</text>
+                <line x1="0" y1="26" x2="130" y2="26" stroke="#bfdbfe" stroke-width="1.2"/>
+                <text x="65" y="38" class="proc-t">QUẢN LÝ</text>
+                <text x="65" y="49" class="proc-t">LỊCH DẠY</text>
+
+                <line x1="65" y1="60" x2="65" y2="120" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#ah-green)"/>
+                <g transform="translate(15, 120)">
+                    <rect x="0" y="0" width="24" height="36" fill="#16a34a" rx="3"/>
+                    <text x="12" y="18" class="ds-n">D4</text>
+                    <rect x="24" y="0" width="76" height="36" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="62" y="14" class="ds-t">DỮ LIỆU</text>
+                    <text x="62" y="26" class="ds-t" style="font-size:7px;fill:#15803d">SCHEDULES</text>
+                </g>
+            </g>
+
+            <!-- 1.4 ĐƠN XIN NGHỈ (x=670..805) -->
+            <g transform="translate(670, 35)">
+                <rect x="0" y="0" width="135" height="60" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+                <text x="67.5" y="18" class="proc-n">1.4</text>
+                <line x1="0" y1="26" x2="135" y2="26" stroke="#bfdbfe" stroke-width="1.2"/>
+                <text x="67.5" y="38" class="proc-t">QUẢN LÝ ĐƠN</text>
+                <text x="67.5" y="49" class="proc-t">NGHỈ / DẠY THAY</text>
+
+                <line x1="67.5" y1="60" x2="67.5" y2="120" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#ah-green)"/>
+                <g transform="translate(15, 120)">
+                    <rect x="0" y="0" width="24" height="36" fill="#16a34a" rx="3"/>
+                    <text x="12" y="18" class="ds-n">D5</text>
+                    <rect x="24" y="0" width="81" height="36" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="64" y="14" class="ds-t">DỮ LIỆU</text>
+                    <text x="64" y="26" class="ds-t" style="font-size:6.5px;fill:#15803d">CHANGE_REQ</text>
+                </g>
+            </g>
+
+            <!-- 1.5 CRUD GIÁO VIÊN (x=845..975) -->
+            <g transform="translate(845, 35)">
+                <rect x="0" y="0" width="130" height="60" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+                <text x="65" y="18" class="proc-n">1.5</text>
+                <line x1="0" y1="26" x2="130" y2="26" stroke="#bfdbfe" stroke-width="1.2"/>
+                <text x="65" y="38" class="proc-t">QUẢN LÝ</text>
+                <text x="65" y="49" class="proc-t">GIÁO VIÊN (CRUD)</text>
+
+                <line x1="65" y1="60" x2="65" y2="120" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#ah-green)"/>
+                <g transform="translate(15, 120)">
+                    <rect x="0" y="0" width="24" height="36" fill="#16a34a" rx="3"/>
+                    <text x="12" y="18" class="ds-n">D2</text>
+                    <rect x="24" y="0" width="76" height="36" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="62" y="14" class="ds-t">DỮ LIỆU</text>
+                    <text x="62" y="26" class="ds-t" style="font-size:7px;fill:#15803d">TEACHERS</text>
+                </g>
+            </g>
+
+
+            <!-- ROW 2: PROCESSES 1.6 & 1.7 & STORES D6, D7 (y=340..496) -->
+            <!-- 1.6 KHIẾU NẠI & THÔNG BÁO (x=340..500) -->
+            <g transform="translate(340, 340)">
+                <rect x="0" y="0" width="160" height="60" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+                <text x="80" y="18" class="proc-n">1.6</text>
+                <line x1="0" y1="26" x2="160" y2="26" stroke="#bfdbfe" stroke-width="1.2"/>
+                <text x="80" y="38" class="proc-t">QUẢN LÝ KHIẾU NẠI</text>
+                <text x="80" y="49" class="proc-t">&amp; THÔNG BÁO</text>
+
+                <line x1="40" y1="60" x2="40" y2="120" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#ah-green)"/>
+                <g transform="translate(-10, 120)">
+                    <rect x="0" y="0" width="24" height="36" fill="#16a34a" rx="3"/>
+                    <text x="12" y="18" class="ds-n">D6</text>
+                    <rect x="24" y="0" width="76" height="36" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="62" y="14" class="ds-t">DỮ LIỆU</text>
+                    <text x="62" y="26" class="ds-t" style="font-size:6.5px;fill:#15803d">COMPLAINTS</text>
+                </g>
+
+                <line x1="120" y1="60" x2="120" y2="120" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#ah-green)"/>
+                <g transform="translate(70, 120)">
+                    <rect x="0" y="0" width="24" height="36" fill="#16a34a" rx="3"/>
+                    <text x="12" y="18" class="ds-n">D7</text>
+                    <rect x="24" y="0" width="76" height="36" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="62" y="14" class="ds-t">DỮ LIỆU</text>
+                    <text x="62" y="26" class="ds-t" style="font-size:6.5px;fill:#15803d">NOTIFICATIONS</text>
+                </g>
+            </g>
+
+            <!-- 1.7 BÁO CÁO THỐNG KÊ (x=660..810) -->
+            <g transform="translate(660, 340)">
+                <rect x="0" y="0" width="150" height="60" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+                <text x="75" y="18" class="proc-n">1.7</text>
+                <line x1="0" y1="26" x2="150" y2="26" stroke="#bfdbfe" stroke-width="1.2"/>
+                <text x="75" y="38" class="proc-t">BÁO CÁO &amp;</text>
+                <text x="75" y="49" class="proc-t">THỐNG KÊ</text>
+            </g>
+
+
+            <!-- ============================================================
+                 ZERO-CROSSING PERFECT ROUTING (KHÔNG CHỒNG/ĐÈ Ô DÙ LÀ 1 PIXEL)
+                 ============================================================ -->
+
+            <!-- 1. AI RECOGNITION (1.2 ↔ AI): ĐI TRÊN ĐỈNH Y=15 BÊN TRÊN TẤT CẢ Ô -->
+            <path d="M 395 35 L 395 15 L 1065 15 L 1065 35" stroke="#4f46e5" stroke-width="1.5" fill="none" marker-end="url(#ah-indigo)"/>
+            <rect x="670" y="7" width="115" height="16" class="lbl-bg"/>
+            <text x="727.5" y="15" class="lbl lbl-indigo">Gửi ảnh Selfie xác minh</text>
+
+
+            <!-- 2. GIÁO VIÊN -> PROCESSES (BLUE LINES): ĐI THEO CÁC KÊNH TRỐNG KHE HỞ -->
+
+            <!-- GV -> 1.1 (Đi thẳng vào bên trái 1.1) -->
+            <path d="M 135 65 L 160 65" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="136" y="57" width="22" height="14" class="lbl-bg"/>
+            <text x="147" y="64" class="lbl lbl-blue" style="font-size:7.5px">ĐN</text>
+
+            <!-- GV -> 1.2 (Vòng xuống y=210, đi lên qua khe x=310 vào bên trái 1.2) -->
+            <path d="M 135 90 L 145 90 L 145 210 L 310 210 L 310 65 L 330 65" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="200" y="202" width="95" height="16" class="lbl-bg"/>
+            <text x="247.5" y="210" class="lbl lbl-blue">Điểm danh + Selfie</text>
+
+            <!-- GV -> 1.3 (Vòng xuống y=228, đi lên qua khe x=480 vào bên trái 1.3) -->
+            <path d="M 135 115 L 141 115 L 141 228 L 480 228 L 480 65 L 500 65" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="310" y="220" width="85" height="16" class="lbl-bg"/>
+            <text x="352.5" y="228" class="lbl lbl-blue">Xem lịch dạy</text>
+
+            <!-- GV -> 1.4 (Vòng xuống y=246, đi lên qua khe x=650 vào bên trái 1.4) -->
+            <path d="M 135 140 L 137 140 L 137 246 L 650 246 L 650 65 L 670 65" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="410" y="238" width="105" height="16" class="lbl-bg"/>
+            <text x="462.5" y="246" class="lbl lbl-blue">Đơn xin nghỉ / Dạy thay</text>
+
+            <!-- GV -> 1.6 (Vòng xuống kênh y=264 vào đỉnh 1.6) -->
+            <path d="M 75 185 L 75 264 L 380 264 L 380 340" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="190" y="256" width="75" height="16" class="lbl-bg"/>
+            <text x="227.5" y="264" class="lbl lbl-blue">Nộp khiếu nại</text>
+
+
+            <!-- 3. BAN GIÁM HIỆU / ADMIN → PROCESSES (AMBER LINES) -->
+
+            <!-- Admin -> 1.6 (Thẳng vào bên trái 1.6) -->
+            <path d="M 135 370 L 340 370" stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#ah-amber)"/>
+            <rect x="215" y="362" width="85" height="16" class="lbl-bg"/>
+            <text x="257.5" y="370" class="lbl lbl-amber">Xử lý khiếu nại</text>
+
+            <!-- Admin -> 1.7 (Đi bên dưới y=520, lên x=735 vào đáy 1.7) -->
+            <path d="M 135 440 L 735 440 L 735 400" stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#ah-amber)"/>
+            <rect x="380" y="432" width="115" height="16" class="lbl-bg"/>
+            <text x="437.5" y="440" class="lbl lbl-amber">Xem báo cáo &amp; Thống kê</text>
+
+            <!-- Admin -> 1.5 (Vòng kênh dưới cùng y=540, lên x=910 vào đáy 1.5) -->
+            <path d="M 135 470 L 145 470 L 145 540 L 910 540 L 910 95" stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#ah-amber)"/>
+            <rect x="490" y="532" width="85" height="16" class="lbl-bg"/>
+            <text x="532.5" y="540" class="lbl lbl-amber">CRUD Giáo viên</text>
+
+
+            <!-- 4. HỆ THỐNG THÔNG BÁO (PINK LINE): ĐI DƯỚI D6/D7 Y=510 KHÔNG ĐÈ 1.7 -->
+
+            <!-- 1.6 -> HỆ THỐNG THÔNG BÁO -->
+            <path d="M 500 370 L 580 370 L 580 510 L 1065 510 L 1065 440" stroke="#db2777" stroke-width="1.5" fill="none" marker-end="url(#ah-pink)"/>
+            <rect x="760" y="502" width="105" height="16" class="lbl-bg"/>
+            <text x="812.5" y="510" class="lbl lbl-pink">Gửi Push Notification</text>
+
+        </svg>
+    </div>
+</div>
+
+<!-- ============================================================
+     DFD MỨC 2: PHÂN RÃ CHI TIẾT CÁC CHỨC NĂNG
+     ============================================================ -->
+<div class="paper">
+    <h2 class="sec-title">4.3 Sơ đồ DFD-2. PHÂN RÃ CHI TIẾT CÁC CHỨC NĂNG</h2>
+    <div class="diagram-border">
+        <p class="muc-title">MỨC 2 – PHÂN RÃ CHI TIẾT CÁC CHỨC NĂNG</p>
+
+        <svg width="1140" height="600" viewBox="0 0 1140 600">
+
+            <!-- 2.1 XÁC THỰC -->
+            <g transform="translate(10, 10)">
+                <rect x="0" y="0" width="215" height="260" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <text x="107" y="24" class="proc-t" style="font-size:11px;fill:#1d4ed8">2.1 XÁC THỰC &amp; ĐĂNG NHẬP</text>
+                <line x1="15" y1="36" x2="200" y2="36" stroke="#93c5fd" stroke-width="1"/>
+
+                <rect x="18" y="48" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="63" class="lbl" text-anchor="middle">2.1.1  Hiển thị Form Đăng nhập</text>
+
+                <rect x="18" y="80" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="95" class="lbl" text-anchor="middle">2.1.2  Xác thực BCrypt Password</text>
+
+                <rect x="18" y="112" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="127" class="lbl" text-anchor="middle">2.1.3  Khởi tạo Session &amp; Cookie</text>
+
+                <rect x="18" y="144" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="159" class="lbl" text-anchor="middle">2.1.4  Kiểm tra Role phân quyền</text>
+
+                <rect x="18" y="176" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="191" class="lbl" text-anchor="middle">2.1.5  Đăng xuất &amp; Xóa Session</text>
+
+                <g transform="translate(50, 215)">
+                    <rect x="0" y="0" width="22" height="30" fill="#16a34a" rx="3"/>
+                    <text x="11" y="15" class="ds-n" style="font-size:9px">D1</text>
+                    <rect x="22" y="0" width="85" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="64" y="12" class="ds-t" style="font-size:7.5px">DỮ LIỆU</text>
+                    <text x="64" y="22" class="ds-t" style="font-size:7px;fill:#15803d">USERS</text>
+                </g>
+            </g>
+
+            <!-- 2.2 QUẢN LÝ CHẤM CÔNG -->
+            <g transform="translate(238, 10)">
+                <rect x="0" y="0" width="215" height="260" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <text x="107" y="24" class="proc-t" style="font-size:11px;fill:#1d4ed8">2.2 QUẢN LÝ CHẤM CÔNG</text>
+                <line x1="15" y1="36" x2="200" y2="36" stroke="#93c5fd" stroke-width="1"/>
+
+                <rect x="18" y="48" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="63" class="lbl" text-anchor="middle">2.2.1  Gửi điểm danh (check-in)</text>
+
+                <rect x="18" y="80" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="95" class="lbl" text-anchor="middle">2.2.2  Chụp ảnh Selfie xác minh</text>
+
+                <rect x="18" y="112" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="127" class="lbl" text-anchor="middle">2.2.3  Xác minh khuôn mặt (AI)</text>
+
+                <rect x="18" y="144" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="159" class="lbl" text-anchor="middle">2.2.4  Duyệt điểm danh (Admin)</text>
+
+                <rect x="18" y="176" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="191" class="lbl" text-anchor="middle">2.2.5  Xem lịch sử chấm công</text>
+
+                <g transform="translate(45, 215)">
+                    <rect x="0" y="0" width="22" height="30" fill="#16a34a" rx="3"/>
+                    <text x="11" y="15" class="ds-n" style="font-size:9px">D3</text>
+                    <rect x="22" y="0" width="95" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="69" y="12" class="ds-t" style="font-size:7.5px">DỮ LIỆU</text>
+                    <text x="69" y="22" class="ds-t" style="font-size:7px;fill:#15803d">ATTENDANCES</text>
+                </g>
+            </g>
+
+            <!-- 2.3 QUẢN LÝ LỊCH DẠY -->
+            <g transform="translate(466, 10)">
+                <rect x="0" y="0" width="215" height="260" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <text x="107" y="24" class="proc-t" style="font-size:11px;fill:#1d4ed8">2.3 QUẢN LÝ LỊCH DẠY</text>
+                <line x1="15" y1="36" x2="200" y2="36" stroke="#93c5fd" stroke-width="1"/>
+
+                <rect x="18" y="48" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="63" class="lbl" text-anchor="middle">2.3.1  Phân công lịch dạy (Admin)</text>
+
+                <rect x="18" y="80" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="95" class="lbl" text-anchor="middle">2.3.2  Xem lịch dạy (GV)</text>
+
+                <rect x="18" y="112" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="127" class="lbl" text-anchor="middle">2.3.3  Cập nhật / Sửa lịch dạy</text>
+
+                <rect x="18" y="144" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="159" class="lbl" text-anchor="middle">2.3.4  Xóa lịch dạy</text>
+
+                <g transform="translate(50, 215)">
+                    <rect x="0" y="0" width="22" height="30" fill="#16a34a" rx="3"/>
+                    <text x="11" y="15" class="ds-n" style="font-size:9px">D4</text>
+                    <rect x="22" y="0" width="88" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="66" y="12" class="ds-t" style="font-size:7.5px">DỮ LIỆU</text>
+                    <text x="66" y="22" class="ds-t" style="font-size:7px;fill:#15803d">SCHEDULES</text>
+                </g>
+            </g>
+
+            <!-- 2.4 QUẢN LÝ ĐƠN XIN NGHỈ -->
+            <g transform="translate(694, 10)">
+                <rect x="0" y="0" width="215" height="260" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <text x="107" y="24" class="proc-t" style="font-size:11px;fill:#1d4ed8">2.4 ĐƠN XIN NGHỈ / DẠY THAY</text>
+                <line x1="15" y1="36" x2="200" y2="36" stroke="#93c5fd" stroke-width="1"/>
+
+                <rect x="18" y="48" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="63" class="lbl" text-anchor="middle">2.4.1  Nộp đơn xin nghỉ / dạy thay</text>
+
+                <rect x="18" y="80" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="95" class="lbl" text-anchor="middle">2.4.2  Kiểm tra lịch dạy hợp lệ</text>
+
+                <rect x="18" y="112" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="127" class="lbl" text-anchor="middle">2.4.3  Duyệt / Từ chối (Admin)</text>
+
+                <rect x="18" y="144" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="159" class="lbl" text-anchor="middle">2.4.4  Gửi Notification kết quả</text>
+
+                <rect x="18" y="176" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="108" y="191" class="lbl" text-anchor="middle">2.4.5  Xem danh sách đơn đã nộp</text>
+
+                <g transform="translate(42, 215)">
+                    <rect x="0" y="0" width="22" height="30" fill="#16a34a" rx="3"/>
+                    <text x="11" y="15" class="ds-n" style="font-size:9px">D5</text>
+                    <rect x="22" y="0" width="100" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="72" y="12" class="ds-t" style="font-size:7.5px">DỮ LIỆU</text>
+                    <text x="72" y="22" class="ds-t" style="font-size:7px;fill:#15803d">CHANGE REQUESTS</text>
+                </g>
+            </g>
+
+            <!-- 2.5 CRUD GIÁO VIÊN -->
+            <g transform="translate(922, 10)">
+                <rect x="0" y="0" width="208" height="260" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <text x="104" y="24" class="proc-t" style="font-size:11px;fill:#1d4ed8">2.5 QUẢN LÝ GIÁO VIÊN (CRUD)</text>
+                <line x1="15" y1="36" x2="193" y2="36" stroke="#93c5fd" stroke-width="1"/>
+
+                <rect x="14" y="48" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="104" y="63" class="lbl" text-anchor="middle">2.5.1  Thêm mới Tài khoản &amp; GV</text>
+
+                <rect x="14" y="80" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="104" y="95" class="lbl" text-anchor="middle">2.5.2  Cập nhật thông tin GV</text>
+
+                <rect x="14" y="112" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="104" y="127" class="lbl" text-anchor="middle">2.5.3  Xóa Tài khoản &amp; GV</text>
+
+                <rect x="14" y="144" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="104" y="159" class="lbl" text-anchor="middle">2.5.4  Tìm kiếm / Lọc Giáo viên</text>
+
+                <rect x="14" y="176" width="180" height="24" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="104" y="191" class="lbl" text-anchor="middle">2.5.5  Phân quyền Role User</text>
+
+                <g transform="translate(44, 215)">
+                    <rect x="0" y="0" width="22" height="30" fill="#16a34a" rx="3"/>
+                    <text x="11" y="15" class="ds-n" style="font-size:9px">D2</text>
+                    <rect x="22" y="0" width="90" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="67" y="12" class="ds-t" style="font-size:7.5px">DỮ LIỆU</text>
+                    <text x="67" y="22" class="ds-t" style="font-size:7px;fill:#15803d">TEACHERS</text>
+                </g>
+            </g>
+
+            <!-- 2.6 KHIẾU NẠI & THÔNG BÁO -->
+            <g transform="translate(180, 290)">
+                <rect x="0" y="0" width="380" height="290" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <text x="190" y="24" class="proc-t" style="font-size:11.5px;fill:#1d4ed8">2.6 QUẢN LÝ KHIẾU NẠI &amp; THÔNG BÁO</text>
+                <line x1="20" y1="36" x2="360" y2="36" stroke="#93c5fd" stroke-width="1"/>
+
+                <rect x="30" y="48" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="64" class="lbl" text-anchor="middle">2.6.1  Nộp đơn khiếu nại điểm danh (GV)</text>
+
+                <rect x="30" y="82" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="98" class="lbl" text-anchor="middle">2.6.2  Xem danh sách khiếu nại (Admin)</text>
+
+                <rect x="30" y="116" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="132" class="lbl" text-anchor="middle">2.6.3  Xử lý / Phản hồi khiếu nại (Admin)</text>
+
+                <rect x="30" y="150" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="166" class="lbl" text-anchor="middle">2.6.4  Tạo &amp; Gửi Thông báo cho GV (Admin)</text>
+
+                <rect x="30" y="184" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="200" class="lbl" text-anchor="middle">2.6.5  Xem danh sách Thông báo (GV)</text>
+
+                <g transform="translate(60, 235)">
+                    <rect x="0" y="0" width="22" height="30" fill="#16a34a" rx="3"/>
+                    <text x="11" y="15" class="ds-n" style="font-size:9px">D6</text>
+                    <rect x="22" y="0" width="90" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="67" y="12" class="ds-t" style="font-size:7.5px">COMPLAINTS</text>
+                </g>
+
+                <g transform="translate(200, 235)">
+                    <rect x="0" y="0" width="22" height="30" fill="#16a34a" rx="3"/>
+                    <text x="11" y="15" class="ds-n" style="font-size:9px">D7</text>
+                    <rect x="22" y="0" width="95" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="69" y="12" class="ds-t" style="font-size:7.5px">NOTIFICATIONS</text>
+                </g>
+            </g>
+
+            <!-- 2.7 BÁO CÁO & THỐNG KÊ -->
+            <g transform="translate(580, 290)">
+                <rect x="0" y="0" width="380" height="290" rx="8" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <text x="190" y="24" class="proc-t" style="font-size:11.5px;fill:#1d4ed8">2.7 BÁO CÁO &amp; THỐNG KÊ</text>
+                <line x1="20" y1="36" x2="360" y2="36" stroke="#93c5fd" stroke-width="1"/>
+
+                <rect x="30" y="48" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="64" class="lbl" text-anchor="middle">2.7.1  Thống kê chấm công theo tháng</text>
+
+                <rect x="30" y="82" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="98" class="lbl" text-anchor="middle">2.7.2  Thống kê nghỉ phép / dạy thay</text>
+
+                <rect x="30" y="116" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="132" class="lbl" text-anchor="middle">2.7.3  Thống kê giáo viên toàn trường</text>
+
+                <rect x="30" y="150" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="166" class="lbl" text-anchor="middle">2.7.4  Xem nhật ký hệ thống (System Logs)</text>
+
+                <rect x="30" y="184" width="320" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+                <text x="190" y="200" class="lbl" text-anchor="middle">2.7.5  Xuất báo cáo Thống kê (Export PDF/Excel)</text>
+
+                <g transform="translate(130, 235)">
+                    <rect x="0" y="0" width="22" height="30" fill="#16a34a" rx="3"/>
+                    <text x="11" y="15" class="ds-n" style="font-size:9px">D*</text>
+                    <rect x="22" y="0" width="100" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" rx="2"/>
+                    <text x="72" y="12" class="ds-t" style="font-size:7.5px">DỮ LIỆU THỐNG KÊ</text>
+                </g>
+            </g>
+
+        </svg>
+    </div>
+</div>
+
+</body>
+</html>

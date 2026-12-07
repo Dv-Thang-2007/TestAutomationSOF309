@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.1 Sơ đồ DFD-0. TỔNG QUAN HỆ THỐNG CHẤM CÔNG GIÁO VIÊN MẦM NON (AKA SYSTEM)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #ffffff;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .paper {
+            background: #ffffff;
+            max-width: 1380px;
+            width: 100%;
+        }
+        h2.sec-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        h3.subsec-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        .diagram-border {
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            padding: 16px;
+            background: #ffffff;
+        }
+        .muc-title {
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #dc2626;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        svg { display: block; margin: 0 auto; }
+
+        /* Typography & Badges */
+        .lbl-bg { fill: #ffffff; opacity: 0.98; rx: 4; ry: 4; }
+        .lbl   { font-family:'Inter',sans-serif; font-size:9.5px; font-weight:600; fill:#0f172a; text-anchor:middle; dominant-baseline:middle; }
+        .lbl-blue { fill:#1d4ed8; }
+        .lbl-amber{ fill:#b45309; }
+        .lbl-indigo{ fill:#4338ca; }
+        .lbl-pink { fill:#be185d; }
+
+        .ent-t { font-family:'Inter',sans-serif; font-size:11px; font-weight:700; fill:#0f172a; text-anchor:middle; dominant-baseline:middle; }
+        .sys-n { font-family:'Inter',sans-serif; font-size:22px; font-weight:800; fill:#1d4ed8; text-anchor:middle; dominant-baseline:middle; }
+        .sys-t { font-family:'Inter',sans-serif; font-size:13px; font-weight:700; fill:#0f172a; text-anchor:middle; dominant-baseline:middle; }
+        .sys-s { font-family:'Inter',sans-serif; font-size:10.5px; font-weight:600; fill:#2563eb; text-anchor:middle; dominant-baseline:middle; }
+    </style>
+</head>
+<body>
+
+<div class="paper">
+    <h2 class="sec-title">4. Sơ đồ DFD</h2>
+    <h3 class="subsec-title">4.1 Sơ đồ DFD-0. TỔNG QUAN HỆ THỐNG CHẤM CÔNG GIÁO VIÊN MẦM NON (AKA SYSTEM)</h3>
+
+    <div class="diagram-border">
+        <p class="muc-title">MỨC 0 – SƠ ĐỒ TỔNG QUAN HỆ THỐNG (CONTEXT DIAGRAM)</p>
+
+        <svg width="1340" height="580" viewBox="0 0 1340 580">
+            <defs>
+                <marker id="ah-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#2563eb">
+                    <polygon points="0 0, 8 3, 0 6"/>
+                </marker>
+                <marker id="ah-amber" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#d97706">
+                    <polygon points="0 0, 8 3, 0 6"/>
+                </marker>
+                <marker id="ah-indigo" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#4f46e5">
+                    <polygon points="0 0, 8 3, 0 6"/>
+                </marker>
+                <marker id="ah-pink" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#db2777">
+                    <polygon points="0 0, 8 3, 0 6"/>
+                </marker>
+
+                <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.06"/>
+                </filter>
+            </defs>
+
+            <!-- ============================================================
+                 EXTERNAL ENTITIES (5 ENTITIES PERFECTLY SPACED)
+                 ============================================================ -->
+
+            <!-- 1. LEFT ENTITY: GIÁO VIÊN MẦM NON (x=30..170, y=140..420) -->
+            <rect x="30" y="140" width="140" height="280" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" filter="url(#shadow)"/>
+            <g transform="translate(100,180)">
+                <circle cx="-10" cy="-4" r="10" fill="#0284c7"/>
+                <path d="M-20,12 Q-20,3 -10,3 Q0,3 0,12" fill="#0284c7"/>
+                <circle cx="10" cy="-4" r="10" fill="#0369a1" opacity="0.85"/>
+                <path d="M0,12 Q0,3 10,3 Q20,3 20,12" fill="#0369a1" opacity="0.85"/>
+            </g>
+            <text x="100" y="225" class="ent-t">GIÁO VIÊN</text>
+            <text x="100" y="242" class="ent-t">MẦM NON</text>
+            <text x="100" y="268" class="lbl" style="font-size:8.5px;fill:#0369a1">(Chấm công &amp; Xin nghỉ)</text>
+
+
+            <!-- 2. TOP ENTITY: BAN GIÁM HIỆU / QUẢN LÝ TRƯỜNG (x=520..800, y=15..85) -->
+            <rect x="520" y="15" width="280" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" filter="url(#shadow)"/>
+            <g transform="translate(555,50)">
+                <circle cx="0" cy="-8" r="10" fill="#d97706"/>
+                <path d="M-13,12 Q-13,2 0,2 Q13,2 13,12" fill="#d97706"/>
+            </g>
+            <text x="670" y="42" class="ent-t">BAN GIÁM HIỆU</text>
+            <text x="670" y="58" class="ent-t" style="font-size:10px;fill:#b45309">/ QUẢN LÝ TRƯỜNG</text>
+
+
+            <!-- 3. BOTTOM ENTITY: QUẢN TRỊ VIÊN HỆ THỐNG (x=520..800, y=495..565) -->
+            <rect x="520" y="495" width="280" height="70" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6" filter="url(#shadow)"/>
+            <g transform="translate(555,530)">
+                <circle cx="0" cy="-8" r="10" fill="#ea580c"/>
+                <path d="M-13,12 Q-13,2 0,2 Q13,2 13,12" fill="#ea580c"/>
+            </g>
+            <text x="670" y="522" class="ent-t">QUẢN TRỊ VIÊN</text>
+            <text x="670" y="538" class="ent-t" style="font-size:10px;fill:#c2410c">HỆ THỐNG (ADMIN)</text>
+
+
+            <!-- 4. RIGHT-TOP ENTITY: DỊCH VỤ NHẬN DIỆN KHUÔN MẶT AI (x=1130..1310, y=100..210) -->
+            <rect x="1130" y="100" width="180" height="110" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6" filter="url(#shadow)"/>
+            <g transform="translate(1220,135)">
+                <rect x="-14" y="-10" width="28" height="20" rx="3" fill="#4f46e5"/>
+                <circle cx="0" cy="0" r="6" fill="#ffffff"/>
+                <circle cx="0" cy="0" r="3" fill="#4f46e5"/>
+            </g>
+            <text x="1220" y="165" class="ent-t" style="font-size:10.5px">DỊCH VỤ NHẬN DIỆN</text>
+            <text x="1220" y="180" class="ent-t" style="font-size:10.5px">KHUÔN MẶT AI</text>
+            <text x="1220" y="196" class="lbl" style="font-size:8px;fill:#3730a3">(Face Recognition API)</text>
+
+
+            <!-- 5. RIGHT-BOTTOM ENTITY: HỆ THỐNG THÔNG BÁO PUSH NOTIFICATION (x=1130..1310, y=350..460) -->
+            <rect x="1130" y="350" width="180" height="110" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.6" filter="url(#shadow)"/>
+            <g transform="translate(1220,385)">
+                <path d="M0,-12 C-7,-12 -10,-7 -10,0 L-10,7 L10,7 L10,0 C10,-7 7,-12 0,-12 Z" fill="#db2777"/>
+                <rect x="-12" y="5" width="24" height="3" rx="1" fill="#db2777"/>
+                <path d="M-3,8 Q0,13 3,8" fill="#db2777"/>
+            </g>
+            <text x="1220" y="415" class="ent-t" style="font-size:10.5px">HỆ THỐNG THÔNG BÁO</text>
+            <text x="1220" y="430" class="ent-t" style="font-size:10.5px">PUSH NOTIFICATION</text>
+            <text x="1220" y="446" class="lbl" style="font-size:8px;fill:#9d174d">(SMS / App Alert)</text>
+
+
+            <!-- ============================================================
+                 CENTER PROCESS 0: HỆ THỐNG AKA SYSTEM (x=470..850, y=140..420)
+                 ============================================================ -->
+            <rect x="470" y="140" width="380" height="280" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2.2" filter="url(#shadow)"/>
+            
+            <circle cx="660" cy="180" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="660" y="180" class="sys-n">0</text>
+
+            <line x1="470" y1="210" x2="850" y2="210" stroke="#bfdbfe" stroke-width="1.4"/>
+
+            <text x="660" y="248" class="sys-t">WEBSITE CHẤM CÔNG GIÁO VIÊN MẦM NON</text>
+            <text x="660" y="272" class="sys-t">(AKA SYSTEM)</text>
+            <text x="660" y="305" class="sys-s">Quản Lý Giảng Dạy &amp; Chấm Công AI</text>
+
+
+            <!-- ============================================================
+                 100% PERFECT SOLID LINES (TẤT CẢ LÀ NÉT LIỀN - KHÔNG NÉT ĐỨT)
+                 ============================================================ -->
+
+            <!-- ── A. LEFT ENTITY (GIÁO VIÊN) ↔ CENTER PROCESS ── -->
+
+            <!-- 1. GV -> System: Đăng nhập -->
+            <path d="M 170 160 L 470 160" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="265" y="152" width="110" height="16" class="lbl-bg"/>
+            <text x="320" y="160" class="lbl lbl-blue">Đăng nhập / Đăng xuất</text>
+
+            <!-- 2. GV -> System: Điểm danh -->
+            <path d="M 170 190 L 470 190" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="240" y="182" width="160" height="16" class="lbl-bg"/>
+            <text x="320" y="190" class="lbl lbl-blue">Gửi điểm danh (Check-in)</text>
+
+            <!-- 3. GV -> System: Selfie -->
+            <path d="M 170 220 L 470 220" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="245" y="212" width="150" height="16" class="lbl-bg"/>
+            <text x="320" y="220" class="lbl lbl-blue">Ảnh Selfie xác minh tại trường</text>
+
+            <!-- 4. GV -> System: Xin nghỉ -->
+            <path d="M 170 250 L 470 250" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="235" y="242" width="170" height="16" class="lbl-bg"/>
+            <text x="320" y="250" class="lbl lbl-blue">Đơn xin nghỉ / Dạy thay / Đổi ca</text>
+
+            <!-- 5. GV -> System: Khiếu nại -->
+            <path d="M 170 280 L 470 280" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="250" y="272" width="140" height="16" class="lbl-bg"/>
+            <text x="320" y="280" class="lbl lbl-blue">Nộp khiếu nại điểm danh</text>
+
+            <!-- 6. System -> GV: Xem lịch dạy -->
+            <path d="M 470 320 L 170 320" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="245" y="312" width="150" height="16" class="lbl-bg"/>
+            <text x="320" y="320" class="lbl lbl-blue">Lịch phân công giảng dạy</text>
+
+            <!-- 7. System -> GV: Trạng thái điểm danh -->
+            <path d="M 470 350 L 170 350" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="235" y="342" width="170" height="16" class="lbl-bg"/>
+            <text x="320" y="350" class="lbl lbl-blue">Trạng thái duyệt điểm danh</text>
+
+            <!-- 8. System -> GV: Kết quả đơn nghỉ -->
+            <path d="M 470 380 L 170 380" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#ah-blue)"/>
+            <rect x="240" y="372" width="160" height="16" class="lbl-bg"/>
+            <text x="320" y="380" class="lbl lbl-blue">Kết quả duyệt đơn xin nghỉ</text>
+
+
+            <!-- ── B. TOP ENTITY (BAN GIÁM HIỆU) ↔ CENTER PROCESS ── -->
+
+            <!-- BGH -> System -->
+            <path d="M 570 85 L 570 140" stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#ah-amber)"/>
+            <rect x="340" y="100" width="220" height="20" class="lbl-bg"/>
+            <text x="555" y="107" class="lbl lbl-amber" text-anchor="end">Duyệt điểm danh, Duyệt đơn xin nghỉ,</text>
+            <text x="555" y="118" class="lbl lbl-amber" text-anchor="end">Phân công lịch dạy các lớp mầm/chồi/lá</text>
+
+            <!-- System -> BGH -->
+            <path d="M 750 140 L 750 85" stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#ah-amber)"/>
+            <rect x="760" y="100" width="220" height="20" class="lbl-bg"/>
+            <text x="765" y="107" class="lbl lbl-amber" text-anchor="start">Danh sách điểm danh &amp; Đơn nghỉ chờ duyệt,</text>
+            <text x="765" y="118" class="lbl lbl-amber" text-anchor="start">Báo cáo chuyên cần giáo viên toàn trường</text>
+
+
+            <!-- ── C. BOTTOM ENTITY (QUẢN TRỊ VIÊN ADMIN) ↔ CENTER PROCESS ── -->
+
+            <!-- Admin -> System -->
+            <path d="M 570 495 L 570 420" stroke="#ea580c" stroke-width="1.5" fill="none" marker-end="url(#ah-amber)"/>
+            <rect x="350" y="445" width="210" height="20" class="lbl-bg"/>
+            <text x="555" y="452" class="lbl" style="fill:#ea580c" text-anchor="end">Quản lý tài khoản, Phân quyền role,</text>
+            <text x="555" y="463" class="lbl" style="fill:#ea580c" text-anchor="end">Quản lý danh mục nhóm lớp &amp; trường</text>
+
+            <!-- System -> Admin -->
+            <path d="M 750 420 L 750 495" stroke="#ea580c" stroke-width="1.5" fill="none" marker-end="url(#ah-amber)"/>
+            <rect x="760" y="445" width="220" height="20" class="lbl-bg"/>
+            <text x="765" y="452" class="lbl" style="fill:#ea580c" text-anchor="start">Báo cáo thống kê tổng thể hệ thống,</text>
+            <text x="765" y="463" class="lbl" style="fill:#ea580c" text-anchor="start">Nhật ký hoạt động (System Logs)</text>
+
+
+            <!-- ── D. RIGHT-TOP ENTITY (AI RECOGNITION) ↔ CENTER PROCESS ── -->
+
+            <!-- System -> AI: Gửi ảnh selfie -->
+            <path d="M 850 130 L 1130 130" stroke="#4f46e5" stroke-width="1.5" fill="none" marker-end="url(#ah-indigo)"/>
+            <rect x="915" y="122" width="150" height="16" class="lbl-bg"/>
+            <text x="990" y="130" class="lbl lbl-indigo">Ảnh Selfie xác minh điểm danh</text>
+
+            <!-- AI -> System: Trả kết quả -->
+            <path d="M 1130 180 L 850 180" stroke="#4f46e5" stroke-width="1.5" fill="none" marker-end="url(#ah-indigo)"/>
+            <rect x="910" y="172" width="160" height="16" class="lbl-bg"/>
+            <text x="990" y="180" class="lbl lbl-indigo">Kết quả nhận diện (Match %)</text>
+
+
+            <!-- ── E. RIGHT-BOTTOM ENTITY (THÔNG BÁO) ↔ CENTER PROCESS ── -->
+
+            <!-- System -> Notification: Gửi tin -->
+            <path d="M 850 370 L 1130 370" stroke="#db2777" stroke-width="1.5" fill="none" marker-end="url(#ah-pink)"/>
+            <rect x="905" y="362" width="170" height="16" class="lbl-bg"/>
+            <text x="990" y="370" class="lbl lbl-pink">Yêu cầu gửi Push Notification</text>
+
+            <!-- Notification -> System: Ack -->
+            <path d="M 1130 410 L 850 410" stroke="#db2777" stroke-width="1.5" fill="none" marker-end="url(#ah-pink)"/>
+            <rect x="910" y="402" width="160" height="16" class="lbl-bg"/>
+            <text x="990" y="410" class="lbl lbl-pink">Trạng thái gửi thông báo</text>
+
+        </svg>
+    </div>
+</div>
+
+</body>
+</html>

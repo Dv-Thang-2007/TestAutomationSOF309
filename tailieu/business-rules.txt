@@ -1,0 +1,45 @@
+====================================================================
+ĐẶC TẢ NGHIỆP VỤ (BUSINESS RULES) - DỰ ÁN AKA SYSTEM (CHẤM CÔNG MẦM NON)
+====================================================================
+
+1. THÔNG TIN CHUNG & TÀI KHOẢN MẪU (TEST DATA MẶC ĐỊNH)
+- Base URL: http://localhost:8081
+- Tài khoản Admin hợp lệ: admin.trungtam@gmail.com / 123456
+- Tài khoản Giáo viên/User hợp lệ: teacher.mai@gmail.com / 123456
+- Phân quyền (Role):
+  + ADMIN: Được truy cập các URL /admin/** (Quản lý giáo viên/user, chấm công).
+  + USER/TEACHER: Chỉ truy cập trang cá nhân/chấm công; nếu vào /admin/** sẽ bị chặn (403 hoặc chuyển về /login).
+
+2. CHỨC NĂNG 1: ĐĂNG NHẬP (LOGIN)
+- URL: http://localhost:8081/auth/login
+- Input trên form:
+  + Username / Email (name="username"): Bắt buộc nhập.
+  + Password (name="password"): Bắt buộc nhập.
+- Quy tắc xử lý & Kết quả mong đợi:
+  + Nhập đúng tài khoản đang hoạt động -> Đăng nhập thành công, chuyển hướng sang /admin/dashboard.
+  + Nhập sai Username hoặc sai Password -> Ở lại trang login, hiển thị thông báo: "Tên đăng nhập hoặc mật khẩu không chính xác. Vui lòng thử lại!".
+  + Để trống Username hoặc Password -> Báo lỗi validate: "Tên đăng nhập hoặc mật khẩu không chính xác. Vui lòng thử lại!".
+
+3. NGHIỆP VỤ CẤP TÀI KHOẢN (THAY THẾ CHỨC NĂNG TỰ ĐĂNG KÝ)
+- Đặc thù nghiệp vụ: Hệ thống KHÔNG mở trang đăng ký tự do (/register) cho người dùng bên ngoài. Tài khoản giáo viên được Admin cấp mới trực tiếp qua chức năng 
+Tạo tài khoản (Create) trong trang Quản lý tài khoản.
+- Điều kiện tiên quyết (Pre-condition): Phải đăng nhập bằng tài khoản có quyền ADMIN.
+
+4. CHỨC NĂNG CRUD QUẢN LÝ TÀI KHOẢN & CẤP TÀI KHOẢN GIÁO VIÊN
+- URL danh sách (Read): admin/teachers
+- URL cấp mới (Create): /admin/teachers/new
+- URL cập nhật (Update): /admin/teachers/edit/1
+- URL xóa / khóa (Delete): /admin/teachers/delete/{id}
+
+- Các trường dữ liệu & Quy tắc kiểm tra (Validation):
+  + Tên đăng nhập / Email (name="[điền name trong HTML]"): Bắt buộc, đúng định dạng, KHÔNG được trùng với tài khoản đã có trong hệ thống.
+  + Mật khẩu cấp ban đầu (name="[điền name trong HTML]"): Bắt buộc, tối thiểu [VD: 6] ký tự.
+  + Họ tên giáo viên (name="[điền name trong HTML]"): Bắt buộc, không được để trống.
+  + Vai trò / Role (name="[điền name trong HTML]"): Mặc định hoặc chọn TEACHER / USER (hoặc ADMIN).
+  + Trạng thái (Status): Hoạt động (Active) / Khóa (Inactive).
+
+- Kết quả mong đợi theo từng thao tác CRUD:
+  + Create (Cấp tài khoản): Nhập hợp lệ -> Lưu thành công, hiện thông báo "[copy thông báo thật]", tài khoản mới hiển thị trên danh sách và dùng tài khoản đó đăng nhập được ngay ở màn hình Login. Nếu trùng username/email -> Báo lỗi "[copy thông báo lỗi trùng]".
+  + Read / Search: Hiển thị đúng danh sách tài khoản; tìm kiếm theo tên/email trả về đúng bản ghi.
+  + Update: Sửa thông tin (họ tên, vai trò, trạng thái khóa) -> Cập nhật thành công, hiện thông báo "[copy thông báo thật]". (Nếu đổi trạng thái sang Khóa -> Tài khoản đó không thể đăng nhập được nữa).
+  + Delete: Xóa tài khoản -> Hiện thông báo "[copy thông báo thật]", tài khoản biến mất khỏi danh sách.

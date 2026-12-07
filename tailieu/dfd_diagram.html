@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Flow Diagram (DFD-1) - Đầy đủ 12 Tiến Trình (1.0 đến 12.0)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f4f8;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 30px 20px;
+            max-width: 1100px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: #fef3c7; color: #92400e;
+        }
+        svg { display: block; margin: 0 auto; background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; }
+
+        .txt        { font-family: 'Inter','Segoe UI',sans-serif; fill: #1e293b; }
+        .txt-title  { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: #1e3a8a; }
+        .txt-node   { font-size: 10px; text-anchor: middle; dominant-baseline: middle; font-weight: 600; }
+        .txt-lbl    { font-size: 9.5px; fill: #334155; font-weight: 600; text-anchor: middle; }
+
+        .entity     { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 4; ry: 4; }
+        .process    { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.8; }
+        .arr        { stroke: #334155; stroke-width: 1.4; fill: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div style="text-align:center"><span class="badge">DFD LEVEL 1</span></div>
+    <h1>Sơ Đồ Phân Rã DFD-1 Đầy Đủ 12 Tiến Trình Tương Ứng 12 Trang Chức Năng</h1>
+
+    <svg width="1040" height="920" viewBox="0 0 1040 920">
+        <defs>
+            <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" fill="#334155">
+                <polygon points="0 0, 8 3, 0 6"/>
+            </marker>
+        </defs>
+
+        <!-- ACTORS -->
+        <rect x="40" y="30" width="160" height="50" class="entity"/>
+        <text x="120" y="55" class="txt txt-title">TEACHER (5 Trang)</text>
+
+        <rect x="440" y="30" width="160" height="50" class="entity"/>
+        <text x="520" y="55" class="txt txt-title">MANAGER (9 Trang)</text>
+
+        <rect x="840" y="30" width="160" height="50" class="entity"/>
+        <text x="920" y="55" class="txt txt-title">ADMIN (12 Trang)</text>
+
+        <!-- ROW 1: PROCESSES 1.0 TO 4.0 -->
+        <circle cx="120" cy="180" r="42" class="process"/>
+        <text x="120" y="173" class="txt txt-node" style="font-weight:700">1.0 Đăng Nhập</text>
+        <text x="120" y="188" class="txt txt-node">/auth/login</text>
+
+        <circle cx="380" cy="180" r="42" class="process"/>
+        <text x="380" y="173" class="txt txt-node" style="font-weight:700">2.0 Đổi Mật Khẩu</text>
+        <text x="380" y="188" class="txt txt-node">/teacher/password</text>
+
+        <circle cx="640" cy="180" r="42" class="process"/>
+        <text x="640" y="173" class="txt txt-node" style="font-weight:700">3.0 QL Tài Khoản</text>
+        <text x="640" y="188" class="txt txt-node">/admin/teachers</text>
+
+        <circle cx="900" cy="180" r="42" class="process"/>
+        <text x="900" y="173" class="txt txt-node" style="font-weight:700">4.0 QL Giáo Án</text>
+        <text x="900" y="188" class="txt txt-node">/admin/documents</text>
+
+        <!-- ROW 2: PROCESSES 5.0 TO 8.0 -->
+        <circle cx="120" cy="420" r="42" class="process"/>
+        <text x="120" y="413" class="txt txt-node" style="font-weight:700">5.0 System Logs</text>
+        <text x="120" y="428" class="txt txt-node">/admin/system-logs</text>
+
+        <circle cx="380" cy="420" r="42" class="process"/>
+        <text x="380" y="413" class="txt txt-node" style="font-weight:700">6.0 QL Trường Lớp</text>
+        <text x="380" y="428" class="txt txt-node">/admin/schools</text>
+
+        <circle cx="640" cy="420" r="42" class="process"/>
+        <text x="640" y="413" class="txt txt-node" style="font-weight:700">7.0 Phân Lịch Dạy</text>
+        <text x="640" y="428" class="txt txt-node">/admin/schedule</text>
+
+        <circle cx="900" cy="420" r="42" class="process"/>
+        <text x="900" y="413" class="txt txt-node" style="font-weight:700">8.0 Điểm Danh Selfie</text>
+        <text x="900" y="428" class="txt txt-node">/teacher/attendance</text>
+
+        <!-- ROW 3: PROCESSES 9.0 TO 12.0 -->
+        <circle cx="120" cy="660" r="42" class="process"/>
+        <text x="120" y="653" class="txt txt-node" style="font-weight:700">9.0 Duyệt Chấm Công</text>
+        <text x="120" y="668" class="txt txt-node">/admin/attendance</text>
+
+        <circle cx="380" cy="660" r="42" class="process"/>
+        <text x="380" y="653" class="txt txt-node" style="font-weight:700">10.0 Đơn Xin Phép</text>
+        <text x="380" y="668" class="txt txt-node">/teacher/change-request</text>
+
+        <circle cx="640" cy="660" r="42" class="process"/>
+        <text x="640" y="653" class="txt txt-node" style="font-weight:700">11.0 Duyệt Đơn Nghỉ</text>
+        <text x="640" y="668" class="txt txt-node">/admin/change-request</text>
+
+        <circle cx="900" cy="660" r="42" class="process"/>
+        <text x="900" y="653" class="txt txt-node" style="font-weight:700">12.0 Dashboard</text>
+        <text x="900" y="668" class="txt txt-node">/admin/dashboard</text>
+
+    </svg>
+</div>
+
+</body>
+</html>
