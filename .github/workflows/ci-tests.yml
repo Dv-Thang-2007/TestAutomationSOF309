@@ -91,6 +91,8 @@ jobs:
 
       - name: Run Selenium Smoke Suite (TestNG group = smoke)
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.test_group == 'smoke' }}
+        env:
+          SPRING_DATASOURCE_PASSWORD: AkaSystem@2026
         run: |
           ./mvnw -B test -Pselenium \
             -DsuiteFile=testng-smoke.xml \
@@ -99,6 +101,8 @@ jobs:
 
       - name: Run Full Selenium Suite (All UI Tests)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_group == 'all' }}
+        env:
+          SPRING_DATASOURCE_PASSWORD: AkaSystem@2026
         run: |
           ./mvnw -B test -Pselenium \
             -DsuiteFile=testng.xml \
